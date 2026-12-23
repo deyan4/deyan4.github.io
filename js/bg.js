@@ -57,6 +57,7 @@
     }
 
     /* warp-speed starfield: speeds up with scroll, steers toward the cursor */
+    ctx.globalAlpha = .55; // star brightness (stars + shooting stars)
     var sv = Math.min(Math.abs(scrollY - lastY), 80); lastY = scrollY;
     boost += (sv / 80 - boost) * .08;
     var speed = reduce ? .0015 : .003 + boost * .02;
@@ -97,6 +98,8 @@
       ctx.beginPath(); ctx.arc(sh.x, sh.y, 2.4, 0, 6.283); ctx.fill();
       ctx.shadowBlur = 0; ctx.lineWidth = 1; ctx.lineCap = 'butt';
     }
+
+    ctx.globalAlpha = 1;
 
     for (var i = 0; i < pts.length; i++) {
       var a = pts[i];
