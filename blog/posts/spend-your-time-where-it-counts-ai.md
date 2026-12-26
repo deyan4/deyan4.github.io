@@ -4,7 +4,7 @@ description: "AI gives every merchant and developer the same tools. What sets yo
 date: 2026-12-26
 tag_label: Working together
 ---
-<p>A few years ago, a tool that wrote code, drafted product descriptions or analyzed a spreadsheet in seconds was an advantage. Today it is available to everyone, for roughly the same price. When every store owner and every developer has the same tools, the tools stop being what makes one business better than another. What counts is how you spend your time.</p>
+<p>A few years ago, having the skill to write code, draft product descriptions or analyze a spreadsheet in seconds was a clear advantage. Today, AI hands that same skill to everyone, at roughly the same price. When every store owner and every developer can do the same things with the same tools, the tools no longer make one business better than another. What does is how you spend your time.</p>
 
 <h2>Being able to do it is not the same as it being worth your time</h2>
 <p>Almost everyone can change the oil in their car. There are videos, the parts are cheap and the job takes an hour. Yet most people drive to the mechanic in the neighborhood. It is not that they cannot do it. They would rather spend that Saturday on something they enjoy or something that earns more, and they trust the mechanic to do it properly and to stand behind it.</p>
