@@ -1,5 +1,5 @@
 ---
-title: "Moving to Medusa.js: Migrating Your Store and Building Custom Extensions"
+title: "Migrating from and to Medusa"
 description: "What moves in a Shopify to Medusa migration, what has to be rebuilt, and how custom extensions work in Medusa v2."
 date: 2026-12-21
 tag_label: Medusa · Migration
