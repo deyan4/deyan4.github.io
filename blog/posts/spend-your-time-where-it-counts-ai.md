@@ -1,5 +1,5 @@
 ---
-title: "When Everyone Has the Same AI Tools, How You Spend Your Time Is the Difference"
+title: "When Everyone Has the Same Tools, How You Spend Your Time Is the Difference"
 description: "AI gives every merchant and developer the same tools. What sets you apart is where you put your hours: on the work you are good at, and handing the rest to someone you trust."
 date: 2026-12-26
 tag_label: Working together
