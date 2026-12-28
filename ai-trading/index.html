@@ -12,7 +12,7 @@
 body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
 .wrap{max-width:1180px;margin:0 auto;padding:24px 20px 56px}
 header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:20px}
-h1{font-size:24px;margin:0;font-weight:650;letter-spacing:-.02em;display:flex;align-items:center;gap:10px;color:var(--blue)}
+h1{font-size:24px;margin:0;font-weight:650;letter-spacing:-.02em;display:flex;align-items:center;gap:10px;color:#111827}
 .logo{width:32px;height:32px;flex:none}
 .sub{color:var(--mut);font-size:13px;margin-top:2px}
 .hr{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
@@ -170,7 +170,7 @@ $('metrics').innerHTML=
 
 // Positions
 (function(){
- const cols=['#1d4ed8','#a78bfa','#22c55e','#f59e0b','#ec4899'];
+ const cols=['#0f766e','#7c3aed','#d97706','#be185d','#334155'];
  $('alloc').innerHTML=`<div class="alloc">`+rows.map((r,i)=>`<div title="${esc(r.symbol)} ${w(r.mv||0).toFixed(1)}%" style="width:${w(r.mv||0)}%;background:${cols[i%5]}"></div>`).join('')+`</div>
   <div class="legend">`+rows.map((r,i)=>`<span><i style="background:${cols[i%5]}"></i>${esc(r.symbol)} ${w(r.mv||0).toFixed(1)}%</span>`).join('')+`<span><i style="background:#d4d4d4"></i>Cash ${w(D.cash||0).toFixed(1)}%</span></div>`;
  const tr=r=>`<tr><td><b>${esc(r.symbol)}</b>${coName(r.symbol)}</td><td class="r">${r.qty}</td><td class="r">${r.cost.toFixed(2)}</td><td class="r">${r.price?.toFixed(2)??'–'}</td><td class="r">${eur(r.mv)}</td><td class="r ${cls(r.pnl)}">${r.pnl==null?'–':(r.pnl>=0?'+':'')+r.pnl.toFixed(2)}</td><td class="r ${cls(r.pnl_pct)}">${pct(r.pnl_pct)}</td><td class="r">${w(r.mv||0).toFixed(1)}%</td><td class="r">${r.target?r.target.toFixed(2):'–'}${r.target&&r.target_is_rule?'<span class="cn">rule</span>':''}</td><td class="r">${r.stop?r.stop.toFixed(2):'–'}</td><td>${r.bought}</td></tr>`;
