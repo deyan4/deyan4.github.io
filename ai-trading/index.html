@@ -50,6 +50,7 @@ td:first-child,th:first-child{padding-left:24px}td:last-child,th:last-child{padd
 td.r,th.r{text-align:right}
 tr.tot td{background:var(--head);font-weight:650}
 .scroll{overflow-x:auto}
+.wtab td.wrapc{white-space:normal;min-width:220px;max-width:360px;font-size:13.5px;color:#333;vertical-align:top}.wtab td{vertical-align:top}
 .cn{display:block;color:var(--mut);font-size:12.5px;font-weight:400}
 .fn{font-size:13px;color:var(--mut);padding:12px 24px 18px;line-height:1.6}
 .alloc{display:flex;height:10px;border-radius:9px;overflow:hidden;background:var(--pill);margin:0 0 8px}
@@ -100,7 +101,7 @@ th[data-tip]{text-decoration:underline dotted #aaa;text-underline-offset:4px}
 
 <div class="panel"><div class="ph">Positions</div><div class="pb" style="padding-bottom:6px"><div id="alloc"></div></div><div class="scroll" id="open"></div><div class="fn" id="posfn"></div></div>
 
-<div class="panel"><div class="ph">Watchlist <small>ranked by the agent: #1 = most likely next buy (a plan, not a prediction)</small></div><div class="pb"><div class="cards" id="watch"></div></div></div>
+<div class="panel"><div class="ph">Watchlist <small>ranked by the agent: #1 = most likely next buy (a plan, not a prediction)</small></div><div class="scroll" id="watch"></div></div>
 
 <div class="panel"><div class="ph"><div class="tabs"><button class="tab on" data-t="dec">Orders &amp; reasoning</button><button class="tab" data-t="closed">Closed trades</button><button class="tab" data-t="runs">Run log</button></div><small id="verdict"></small></div>
   <div class="pb" id="pane-dec"><div id="dec"></div></div>
@@ -183,7 +184,9 @@ $('metrics').innerHTML=
 // Watchlist cards
 const wchg=w=>w.now&&w.price_at_add?(w.now/w.price_at_add-1)*100:-1e9;
 const wsort=D.watch.slice().sort((a,b)=>((a.priority||99)-(b.priority||99))||(wchg(b)-wchg(a)));
-$('watch').innerHTML=wsort.length?wsort.map(w=>{const ch=w.now&&w.price_at_add?(w.now/w.price_at_add-1)*100:null;return `<div class="card"><h3>${esc(w.symbol)}</h3><div class="cname">${esc(co(w.symbol)?co(w.symbol).name:'')}</div>${w.priority?`<span class="pill" style="background:#dbe4f7;color:#1e3a8a">${w.priority===1?'#1 · next buy candidate':'#'+w.priority}</span>`:''}<div class="lab2">Price</div><div class="val">${w.now?.toFixed(2)??'–'} <span class="${cls(ch)}" style="font-size:15px;font-weight:500">${pct(ch)}</span></div>${co(w.symbol)?`<p>${esc(co(w.symbol).about)}</p>`:''}<p><b>Trigger:</b> ${esc(w.trigger)}</p></div>`}).join(''):'<div class="empty">Watchlist is empty.</div>';
+$('watch').innerHTML=wsort.length?`<table class="wtab"><tr><th>Symbol</th><th>Rank</th><th class="r">Price</th><th class="r">Change</th><th>About</th><th>Trigger</th></tr>`+wsort.map(w=>{const ch=w.now&&w.price_at_add?(w.now/w.price_at_add-1)*100:null;
+ const rk=w.priority?`<span class="pill" style="background:#dbe4f7;color:#1e3a8a">${w.priority===1?'#1 · next buy candidate':'#'+w.priority}</span>`:'<span style="color:var(--mut)">–</span>';
+ return `<tr><td><b>${esc(w.symbol)}</b>${coName(w.symbol)}</td><td>${rk}</td><td class="r"><b>${w.now?.toFixed(2)??'–'}</b></td><td class="r ${cls(ch)}">${pct(ch)}</td><td class="wrapc">${co(w.symbol)?esc(co(w.symbol).about):''}</td><td class="wrapc">${esc(w.trigger)}</td></tr>`}).join('')+'</table>':'<div class="empty">Watchlist is empty.</div>';
 
 // Closed trades
 $('closed').innerHTML=D.closed.length?`<table><tr><th style="padding-left:24px">Symbol</th><th>Bought</th><th>Sold</th><th class="r">Qty</th><th class="r">Buy</th><th class="r">Sell</th><th class="r">Net</th><th class="r">Net %</th><th class="r">Days</th></tr>`+
@@ -226,6 +229,9 @@ const GLOSS=[
  ['Cash','Money not invested: account value minus the value of the positions.','exact'],
  ['Total','Cash plus all positions.','exact'],
  ['Price','Latest price from the daily snapshot, with the change versus the price when the stock was added to the watchlist.','exact'],
+ ['Rank','The agent\u2019s ranking of its watchlist: #1 is the stock it is most likely to buy next.','exact'],
+ ['Change','Price change since the stock was added to the watchlist.','exact'],
+ ['About','What the company or fund does.','exact'],
  ['Trigger:','What would make the agent consider buying this stock.','exact'],
  ['Trigger','What would make the agent consider buying this stock.','exact'],
  ['Closed trades','Positions that were bought and then sold, so the result is final.','exact'],
