@@ -1,6 +1,8 @@
 module.exports = function (eleventyConfig) {
   eleventyConfig.ignores.add("index.html");
   eleventyConfig.addPassthroughCopy("index.html");
+  eleventyConfig.ignores.add("ai-trading/**");
+  eleventyConfig.addPassthroughCopy("ai-trading");
   eleventyConfig.addPassthroughCopy("robots.txt");
   eleventyConfig.addPassthroughCopy("img");
   eleventyConfig.addPassthroughCopy("css");
