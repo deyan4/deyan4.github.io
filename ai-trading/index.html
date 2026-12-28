@@ -76,6 +76,13 @@ svg.ch{width:100%;height:auto;display:block}
 .row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line2);font-size:15px}
 .row:last-child{border-bottom:0}
 footer{color:var(--mut);font-size:12.5px;margin-top:6px;line-height:1.6}
+
+/* tooltips */
+[data-tip]{cursor:help}
+span.tip{border-bottom:1px dotted #8a8a8a}
+th[data-tip]{text-decoration:underline dotted #aaa;text-underline-offset:4px}
+#tt{position:fixed;z-index:100;max-width:280px;background:#111;color:#fff;font-size:12.5px;line-height:1.45;font-weight:400;letter-spacing:0;text-transform:none;padding:8px 11px;border-radius:8px;box-shadow:0 6px 24px #0003;pointer-events:none;opacity:0;transition:opacity .1s;text-align:left}
+#tt.on{opacity:1}
 @media(max-width:860px){.sum,.metrics{grid-template-columns:1fr}.sum>div+div{border-left:0;border-top:1px solid var(--line)}.cell{border-right:0!important;border-bottom:1px solid var(--line)!important}.ev{grid-template-columns:1fr;gap:2px}}
 </style>
 </head>
@@ -102,7 +109,7 @@ footer{color:var(--mut);font-size:12.5px;margin-top:6px;line-height:1.6}
 <footer>An AI agent proposes and places at most one small order per run under hard limits (per-order cap, ATR-based stop, 2:1 take-profit, max 3 positions). Everything here is <b>simulated money</b>; costs are modelled from real IBKR fees. Results over a few days or a few trades prove nothing about whether a strategy works. Not investment advice.</footer>
 </div>
 <script>
-const D={"updated": "2026-12-29 00:41", "start": 1260.08, "curve": [{"d": "2026-12-28", "v": 1261.0, "bench": 0.0}, {"d": "2026-12-29", "v": 1261.0, "bench": -0.03350911614827812}], "value": 1261.0, "cash": 999.55, "summary": {"n": 0}, "verdict": "No closed trades yet, so nothing can be said about the agent.", "min_trades": 30, "closed": [], "open": [{"symbol": "FRE", "qty": 5, "bought": "2026-12-28", "buy": 52.14, "cost": 52.74, "price": 52.29, "pnl": -2.250000000000014, "pnl_pct": -0.8532423208191142, "target": null}], "decisions": [{"time": "2026-12-28T12:08:04", "symbol": "FRE", "action": "BUY", "qty": 5, "price": 52.17, "status": "filled", "reason": "Live quote 52.16/52.18, tight spread. Q3 core EPS +14% and raised guidance, forward P/E ~14, average analyst target ~62 (from earlier notes). Defensive healthcare, ~26% of cash. Exit/review if price falls below ~47 (-10%), guidance is cut, or price nears ~60; review at FY results 24 Feb 2027."}, {"time": "2026-12-28T12:02:50", "symbol": "FRE", "action": "BUY", "qty": 5, "price": 52.18, "status": "failed", "reason": "Saw: live quote 52.17/52.18, 2026 outlook raised after Q3 beat, forward P/E ~14.3, avg analyst target 61.60 (low 54). Why FRE: defensive, liquid, ~18% to avg target, ~261 EUR fits limits. Exit: close below ~48 (-8%), guidance cut or serious Kabi FDA problem, or price near 60; review around results ~24 Feb 2027."}, {"time": "2026-12-28T11:52:10", "symbol": "FRE", "action": "BUY", "qty": 5, "price": 52.21, "status": "placed", "reason": "Live quote 52.20/52.22, ~261 EUR (26% of cash). Defensive healthcare; average target of nine banks ~63 EUR (aktiencheck), price recovered from 50.88 on 10 Dec. Risks: already +46% from June low, Kabi US quality issues. Exit: close below ~48, a guidance cut or material FDA action, or near 60-63; review at FY results in Feb 2027."}, {"time": "2026-12-28T11:49:12", "symbol": "FRE", "action": "BUY", "qty": 6, "price": null, "status": "rejected", "reason": "Saw: live quote 52.165, tight spread; Q3 2026 core EPS +14%, guidance raised twice, ~13.7x 2027 EPS, nine bank targets 58-67 (avg ~63). Why FRE: defensive, reasonable valuation, above 50/200-day averages, not chasing today's defense move. Size ~313 EUR, 31% of cash. Exit: review on a close below ~47 (-10%), weak 2027 outlook in Feb results or worse Kabi FDA/margin news; take profit near 60-63."}], "watch": [{"symbol": "DEFS", "added": "2026-12-28", "price_at_add": 6.371, "now": 6.38, "reason": "Defence ETF, +2.4% today at 6.37; diversified way to follow the sector rebound", "trigger": "3+ days of stored prices confirm uptrend, holding above 6.30", "priority": 3}, {"symbol": "HAG", "added": "2026-12-28", "price_at_add": 97.64, "now": 96.88, "reason": "New 52-week high on 28 Dec (old high 96.70, now 97.92); no company news found, sector move; about 14% above its 50-day line (85.59)", "trigger": "2+ daily closes above 96.70 with price holding, or pullback to 94-95 that stabilises", "priority": 1}, {"symbol": "R3NK", "added": "2026-12-28", "price_at_add": 39.595, "now": 40.155, "reason": "Rebound: about 36.70 on 21 Dec (news report) to 39.6 on 28 Dec; cause of today's +2% not confirmed", "trigger": "holds above 39 for 2-3 days with an identified catalyst, or pullback to about 38 that stabilises", "priority": 2}], "companies": {"ABEA": {"name": "Alphabet", "about": "US tech group behind Google search, YouTube, Android and Google Cloud (Xetra EUR line)."}, "AIR": {"name": "Airbus", "about": "European aircraft maker (A320, A350) that also builds helicopters, defense and space systems; France/Germany."}, "AMZ": {"name": "Amazon", "about": "US e-commerce and cloud (AWS) giant (Xetra EUR line)."}, "APC": {"name": "Apple", "about": "US maker of the iPhone, Mac and services such as the App Store (Xetra EUR line)."}, "AVIO": {"name": "Avio", "about": "Italian maker of Vega launch rockets and solid-fuel propulsion for space and defense."}, "BAYN": {"name": "Bayer", "about": "German pharma and crop-science company (prescription drugs, Roundup maker)."}, "BESI": {"name": "BE Semiconductor", "about": "Dutch maker of chip assembly (packaging) equipment for the semiconductor industry."}, "CAP": {"name": "Capgemini", "about": "French IT consulting and outsourcing group serving large companies worldwide."}, "DEFS": {"name": "Amundi STOXX Europe Defense ETF", "about": "ETF holding a basket of listed European defense companies."}, "DFEU": {"name": "iShares Europe Defence ETF", "about": "ETF tracking European defense and aerospace-defense companies."}, "DSY": {"name": "Dassault Syst\u00e8mes", "about": "French software for 3D design, simulation and product lifecycle (CATIA, SOLIDWORKS)."}, "ETL": {"name": "Eutelsat", "about": "French satellite operator (TV broadcasting, connectivity, OneWeb network)."}, "FME": {"name": "Fresenius Medical Care", "about": "German provider of kidney dialysis clinics and equipment."}, "FRE": {"name": "Fresenius", "about": "German healthcare group: Kabi (generic injectables and nutrition) and Helios hospitals."}, "HAG": {"name": "Hensoldt", "about": "German maker of radar, sensors and electronic warfare systems for defense."}, "HO": {"name": "Thales", "about": "French defense, aerospace and security electronics group."}, "IFX": {"name": "Infineon", "about": "German chipmaker focused on power semiconductors for cars and industry."}, "JEDI": {"name": "VanEck Space Innovators ETF", "about": "ETF holding companies in space and satellite businesses worldwide."}, "KGX": {"name": "Kion Group", "about": "German maker of forklifts and warehouse automation (Linde, STILL, Dematic)."}, "LDO": {"name": "Leonardo", "about": "Italian defense and aerospace group (helicopters, aircraft parts, electronics)."}, "LR": {"name": "Legrand", "about": "French maker of electrical switches, wiring and data-center equipment."}, "MRK": {"name": "Merck KGaA", "about": "German science and technology group: healthcare, life-science tools and electronics materials."}, "NEM": {"name": "Nemetschek", "about": "German software for architecture, engineering and construction (Allplan, Graphisoft)."}, "NVD": {"name": "Nvidia", "about": "US designer of AI and graphics chips (Xetra EUR line)."}, "OHB": {"name": "OHB", "about": "German builder of satellites and space systems (Bremen)."}, "R3NK": {"name": "Renk", "about": "German maker of gearboxes and drive systems for tanks and naval vessels."}, "RHM": {"name": "Rheinmetall", "about": "German defense group: ammunition, armored vehicles, air defense."}, "SAF": {"name": "Safran", "about": "French maker of aircraft engines (with GE), landing gear and defense electronics."}, "SAP": {"name": "SAP", "about": "German business-software company (ERP and cloud for large enterprises)."}, "SIE": {"name": "Siemens", "about": "German industrial group: automation, electrification and rail technology."}, "SOP": {"name": "Sopra Steria", "about": "French IT services and digital consulting company."}, "STMPA": {"name": "STMicroelectronics", "about": "Franco-Italian chipmaker for cars, industry and consumer electronics."}, "SU": {"name": "Schneider Electric", "about": "French maker of energy management and industrial automation equipment."}}};
+const D={"updated": "2026-12-29 00:43", "start": 1260.08, "curve": [{"d": "2026-12-28", "v": 1261.0, "bench": 0.0}, {"d": "2026-12-29", "v": 1261.0, "bench": -0.03350911614827812}], "value": 1261.0, "cash": 999.55, "summary": {"n": 0}, "verdict": "No closed trades yet, so nothing can be said about the agent.", "min_trades": 30, "closed": [], "open": [{"symbol": "FRE", "qty": 5, "bought": "2026-12-28", "buy": 52.14, "cost": 52.74, "price": 52.29, "pnl": -2.250000000000014, "pnl_pct": -0.8532423208191142, "target": null}], "decisions": [{"time": "2026-12-28T12:08:04", "symbol": "FRE", "action": "BUY", "qty": 5, "price": 52.17, "status": "filled", "reason": "Live quote 52.16/52.18, tight spread. Q3 core EPS +14% and raised guidance, forward P/E ~14, average analyst target ~62 (from earlier notes). Defensive healthcare, ~26% of cash. Exit/review if price falls below ~47 (-10%), guidance is cut, or price nears ~60; review at FY results 24 Feb 2027."}, {"time": "2026-12-28T12:02:50", "symbol": "FRE", "action": "BUY", "qty": 5, "price": 52.18, "status": "failed", "reason": "Saw: live quote 52.17/52.18, 2026 outlook raised after Q3 beat, forward P/E ~14.3, avg analyst target 61.60 (low 54). Why FRE: defensive, liquid, ~18% to avg target, ~261 EUR fits limits. Exit: close below ~48 (-8%), guidance cut or serious Kabi FDA problem, or price near 60; review around results ~24 Feb 2027."}, {"time": "2026-12-28T11:52:10", "symbol": "FRE", "action": "BUY", "qty": 5, "price": 52.21, "status": "placed", "reason": "Live quote 52.20/52.22, ~261 EUR (26% of cash). Defensive healthcare; average target of nine banks ~63 EUR (aktiencheck), price recovered from 50.88 on 10 Dec. Risks: already +46% from June low, Kabi US quality issues. Exit: close below ~48, a guidance cut or material FDA action, or near 60-63; review at FY results in Feb 2027."}, {"time": "2026-12-28T11:49:12", "symbol": "FRE", "action": "BUY", "qty": 6, "price": null, "status": "rejected", "reason": "Saw: live quote 52.165, tight spread; Q3 2026 core EPS +14%, guidance raised twice, ~13.7x 2027 EPS, nine bank targets 58-67 (avg ~63). Why FRE: defensive, reasonable valuation, above 50/200-day averages, not chasing today's defense move. Size ~313 EUR, 31% of cash. Exit: review on a close below ~47 (-10%), weak 2027 outlook in Feb results or worse Kabi FDA/margin news; take profit near 60-63."}], "watch": [{"symbol": "DEFS", "added": "2026-12-28", "price_at_add": 6.371, "now": 6.38, "reason": "Defence ETF, +2.4% today at 6.37; diversified way to follow the sector rebound", "trigger": "3+ days of stored prices confirm uptrend, holding above 6.30", "priority": 3}, {"symbol": "HAG", "added": "2026-12-28", "price_at_add": 97.64, "now": 96.88, "reason": "New 52-week high on 28 Dec (old high 96.70, now 97.92); no company news found, sector move; about 14% above its 50-day line (85.59)", "trigger": "2+ daily closes above 96.70 with price holding, or pullback to 94-95 that stabilises", "priority": 1}, {"symbol": "R3NK", "added": "2026-12-28", "price_at_add": 39.595, "now": 40.155, "reason": "Rebound: about 36.70 on 21 Dec (news report) to 39.6 on 28 Dec; cause of today's +2% not confirmed", "trigger": "holds above 39 for 2-3 days with an identified catalyst, or pullback to about 38 that stabilises", "priority": 2}], "companies": {"ABEA": {"name": "Alphabet", "about": "US tech group behind Google search, YouTube, Android and Google Cloud (Xetra EUR line)."}, "AIR": {"name": "Airbus", "about": "European aircraft maker (A320, A350) that also builds helicopters, defense and space systems; France/Germany."}, "AMZ": {"name": "Amazon", "about": "US e-commerce and cloud (AWS) giant (Xetra EUR line)."}, "APC": {"name": "Apple", "about": "US maker of the iPhone, Mac and services such as the App Store (Xetra EUR line)."}, "AVIO": {"name": "Avio", "about": "Italian maker of Vega launch rockets and solid-fuel propulsion for space and defense."}, "BAYN": {"name": "Bayer", "about": "German pharma and crop-science company (prescription drugs, Roundup maker)."}, "BESI": {"name": "BE Semiconductor", "about": "Dutch maker of chip assembly (packaging) equipment for the semiconductor industry."}, "CAP": {"name": "Capgemini", "about": "French IT consulting and outsourcing group serving large companies worldwide."}, "DEFS": {"name": "Amundi STOXX Europe Defense ETF", "about": "ETF holding a basket of listed European defense companies."}, "DFEU": {"name": "iShares Europe Defence ETF", "about": "ETF tracking European defense and aerospace-defense companies."}, "DSY": {"name": "Dassault Syst\u00e8mes", "about": "French software for 3D design, simulation and product lifecycle (CATIA, SOLIDWORKS)."}, "ETL": {"name": "Eutelsat", "about": "French satellite operator (TV broadcasting, connectivity, OneWeb network)."}, "FME": {"name": "Fresenius Medical Care", "about": "German provider of kidney dialysis clinics and equipment."}, "FRE": {"name": "Fresenius", "about": "German healthcare group: Kabi (generic injectables and nutrition) and Helios hospitals."}, "HAG": {"name": "Hensoldt", "about": "German maker of radar, sensors and electronic warfare systems for defense."}, "HO": {"name": "Thales", "about": "French defense, aerospace and security electronics group."}, "IFX": {"name": "Infineon", "about": "German chipmaker focused on power semiconductors for cars and industry."}, "JEDI": {"name": "VanEck Space Innovators ETF", "about": "ETF holding companies in space and satellite businesses worldwide."}, "KGX": {"name": "Kion Group", "about": "German maker of forklifts and warehouse automation (Linde, STILL, Dematic)."}, "LDO": {"name": "Leonardo", "about": "Italian defense and aerospace group (helicopters, aircraft parts, electronics)."}, "LR": {"name": "Legrand", "about": "French maker of electrical switches, wiring and data-center equipment."}, "MRK": {"name": "Merck KGaA", "about": "German science and technology group: healthcare, life-science tools and electronics materials."}, "NEM": {"name": "Nemetschek", "about": "German software for architecture, engineering and construction (Allplan, Graphisoft)."}, "NVD": {"name": "Nvidia", "about": "US designer of AI and graphics chips (Xetra EUR line)."}, "OHB": {"name": "OHB", "about": "German builder of satellites and space systems (Bremen)."}, "R3NK": {"name": "Renk", "about": "German maker of gearboxes and drive systems for tanks and naval vessels."}, "RHM": {"name": "Rheinmetall", "about": "German defense group: ammunition, armored vehicles, air defense."}, "SAF": {"name": "Safran", "about": "French maker of aircraft engines (with GE), landing gear and defense electronics."}, "SAP": {"name": "SAP", "about": "German business-software company (ERP and cloud for large enterprises)."}, "SIE": {"name": "Siemens", "about": "German industrial group: automation, electrification and rail technology."}, "SOP": {"name": "Sopra Steria", "about": "French IT services and digital consulting company."}, "STMPA": {"name": "STMicroelectronics", "about": "Franco-Italian chipmaker for cars, industry and consumer electronics."}, "SU": {"name": "Schneider Electric", "about": "French maker of energy management and industrial automation equipment."}}};
 const $=id=>document.getElementById(id);
 const eur=(x,d=2)=>x==null?'–':new Intl.NumberFormat('en-IE',{style:'currency',currency:'EUR',minimumFractionDigits:d,maximumFractionDigits:d}).format(x);
 const pct=x=>x==null?'–':(x>=0?'+':'')+x.toFixed(2)+'%';
@@ -182,6 +189,117 @@ $('dec').innerHTML=D.decisions.length?D.decisions.map(e=>`<div class="ev"><time>
 
 // Tabs
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===b));['dec','closed'].forEach(t=>$('pane-'+t).style.display=t===b.dataset.t?'':'none')});
+
+// ---- Glossary tooltips ----
+const GLOSS=[
+ // [term, meaning, mode]  mode: 'exact' = whole label only, 'text' = also inside sentences (abbreviations are case-sensitive)
+ ['Net liquidation','Total account value if everything were sold now: cash plus the market value of all positions.','text'],
+ ['Total P/L','Profit or loss since the start value, in EUR and in percent.','text'],
+ ['Buy & hold benchmark','What you would have if you simply bought equal amounts of every allowed stock on day one and held them. The agent only adds value if it beats this over weeks, not days.','text'],
+ ['Avg cost*','Average price paid per share, including the buy commission.','exact'],
+ ['Avg cost','Average price paid per share, including the buy commission.','exact'],
+ ['Last','Latest price from the daily snapshot (not a live quote).','exact'],
+ ['Value','Market value of the position: quantity × last price.','exact'],
+ ['P/L %','Unrealized profit or loss as a percent of what the position cost.','exact'],
+ ['P/L','Unrealized profit or loss: what the position would gain or lose if sold now.','exact'],
+ ['Weight','Share of the whole account that this position makes up.','exact'],
+ ['Target','Price where the agent expects to sell at a profit (its take-profit).','exact'],
+ ['Opened','Date the position was bought.','exact'],
+ ['Qty','Number of shares held.','exact'],
+ ['Symbol','Short ticker code of the stock or ETF.','exact'],
+ ['Cash','Money not invested: account value minus the value of the positions.','exact'],
+ ['Total','Cash plus all positions.','exact'],
+ ['Price','Latest price from the daily snapshot, with the change versus the price when the stock was added to the watchlist.','exact'],
+ ['Trigger:','What would make the agent consider buying this stock.','exact'],
+ ['Trigger','What would make the agent consider buying this stock.','exact'],
+ ['Closed trades','Positions that were bought and then sold, so the result is final.','exact'],
+ ['Orders & reasoning','Every order the agent placed, with the reason it gave at the time.','exact'],
+ ['next buy candidate','The agent\u2019s number-one pick to buy next if its trigger is met. A plan, not a prediction.','text'],
+ ['PAPER MONEY','Simulated trading with fake money: no real funds are at risk.','text'],
+ ['IBKR','Interactive Brokers, the broker whose simulated (paper) account is used.','text'],
+ ['start value','Account value at the start of this tracking period: the baseline for Total P/L.','text'],
+ ['win rate','Share of closed trades that ended in a profit.','text'],
+ ['ETF','Exchange-traded fund: a basket of many stocks that trades like a single share.','text'],
+ ['ATR','Average true range: the stock\u2019s typical daily price move. The stop-loss distance is set from it.','text'],
+ ['stop-loss','A price below which the position is sold to limit the loss.','text'],
+ ['take-profit','The price at which a winning position is sold. Here it is twice the stop distance (2:1).','text'],
+ ['2:1','Reward-to-risk ratio: the target gain is twice the possible loss.','text'],
+ ['profit guard','Once a position has gained about one stop-distance, it is sold if it falls back to +1% net, so a winner never turns into a loss.','text'],
+ ['commission','Fee the broker charges per order.','text'],
+ ['P/E','Price-to-earnings ratio: share price divided by yearly profit per share. Lower can mean cheaper.','text'],
+ ['EPS','Earnings per share: company profit divided by the number of shares.','text'],
+ ['FY','Fiscal (financial) year.','text'],
+ ['Q3','Third quarter of the fiscal year.','text'],
+ ['FDA','US Food and Drug Administration, the regulator for drugs and medical products.','text'],
+ ['EUR','Euro, the currency of the account.','text'],
+ ['Against:','Before each buy the agent must state the strongest argument against it.','text'],
+ ['guidance','The company\u2019s own forecast of its future results.','text'],
+ ['Kabi','Fresenius Kabi, the business unit making generic injectable drugs and clinical nutrition.','text'],
+ ['analyst target','The price experts at banks expect the share to reach, usually within 12 months.','text'],
+ ['spread','Gap between the buy (ask) and sell (bid) price: a hidden trading cost.','text'],
+];
+const EXACT={};GLOSS.filter(g=>g[2]==='exact'||true).forEach(g=>{EXACT[g[0].toLowerCase()]=g[1]});
+const TEXTG=GLOSS.filter(g=>g[2]==='text').sort((a,b)=>b[0].length-a[0].length);
+const isAbbr=t=>/^[A-Z0-9][A-Z0-9:\/ %.]*:?$/.test(t)&&t.length<=12;
+const rx=t=>t.replace(/[.*+?^${}()|[\]\\\/]/g,'\\$&');
+const TRE=new RegExp('(?<![A-Za-z0-9])('+TEXTG.map(g=>rx(g[0])).join('|')+')(?![A-Za-z0-9])','gi');
+const TMAP={};TEXTG.forEach(g=>TMAP[g[0].toLowerCase()]=g);
+(function tipify(){
+ // 1) whole-label elements get the tooltip themselves
+ document.querySelectorAll('th,.lab,.lab2,.pill,.tab,.badge,td:first-child,.tot td,.ph').forEach(el=>{
+  if(el.closest('#pane-dec .ev p'))return;
+  const t=(el.firstChild&&el.firstChild.nodeType===3?el.firstChild.textContent:el.textContent).trim();
+  let d=EXACT[t.toLowerCase()];
+  if(!d&&el.classList.contains('pill')){ if(/^BUY\b/.test(t))d='Order to buy shares. The number is the quantity and @ is the price per share.'; else if(/^SELL\b/.test(t))d='Order to sell shares. The number is the quantity and @ is the price per share.';
+   else if(t==='filled')d='The order was fully executed at the broker.'; else if(t==='failed'||t==='rejected')d='The order did not go through.'; else if(t==='placed')d='The order was sent to the broker.'; else if(/^#\d/.test(t)&&!/candidate/.test(t))d='The agent\u2019s rank for this stock: #1 is the one it is most likely to buy next.'}
+  if(d&&el.matches('th,.lab,.lab2,.pill,.tab,.badge,td'))el.dataset.tip=d;
+ });
+ // 2) terms inside sentences, first occurrence per block
+ const seen=new Map(),walker=document.createTreeWalker(document.querySelector('.wrap'),NodeFilter.SHOW_TEXT,{acceptNode:n=>{
+   const p=n.parentElement;return(!p||p.closest('[data-tip],script,style,button,#tt,h1'))?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT}});
+ const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+ nodes.forEach(n=>{
+  const txt=n.textContent;TRE.lastIndex=0;let m,last=0,frag=null;const scope=n.parentElement.closest('.cell,.card,.ev,.sl,.fn,td,th,.row,.panel,header')||document.body;
+  if(!seen.has(scope))seen.set(scope,new Set());const S=seen.get(scope);
+  while((m=TRE.exec(txt))){
+   const g=TMAP[m[1].toLowerCase()];if(!g)continue;
+   if(isAbbr(g[0])&&m[1]!==g[0])continue;      // abbreviations are case-sensitive
+   if(S.has(g[0]))continue;S.add(g[0]);
+   frag=frag||document.createDocumentFragment();
+   frag.appendChild(document.createTextNode(txt.slice(last,m.index)));
+   const sp=document.createElement('span');sp.className='tip';sp.tabIndex=0;sp.dataset.tip=g[1];sp.textContent=m[1];frag.appendChild(sp);last=m.index+m[1].length;
+  }
+  if(frag){frag.appendChild(document.createTextNode(txt.slice(last)));n.replaceWith(frag)}
+ });
+})();
+// ---- bold every stock symbol (exact uppercase ticker, anywhere in the text) ----
+(function boldSymbols(){
+ const syms=Object.keys(D.companies).sort((a,b)=>b.length-a.length);
+ if(!syms.length)return;
+ const re=new RegExp('(?<![A-Za-z0-9])('+syms.join('|')+')(?![A-Za-z0-9])','g');
+ const w=document.createTreeWalker(document.querySelector('.wrap'),NodeFilter.SHOW_TEXT,{acceptNode:n=>{
+  const p=n.parentElement;return(!p||p.closest('b,strong,h1,h3,script,style,button,#tt'))?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT}});
+ const nodes=[];while(w.nextNode())nodes.push(w.currentNode);
+ nodes.forEach(n=>{
+  const t=n.textContent;re.lastIndex=0;let m,last=0,frag=null;
+  while((m=re.exec(t))){frag=frag||document.createDocumentFragment();frag.appendChild(document.createTextNode(t.slice(last,m.index)));
+   const b=document.createElement('b');b.textContent=m[1];frag.appendChild(b);last=m.index+m[1].length}
+  if(frag){frag.appendChild(document.createTextNode(t.slice(last)));n.replaceWith(frag)}
+ });
+})();
+// floating tooltip (not clipped by panels)
+(function(){
+ const tt=document.createElement('div');tt.id='tt';tt.setAttribute('role','tooltip');document.body.appendChild(tt);
+ let cur=null;
+ const show=el=>{cur=el;tt.textContent=el.dataset.tip;tt.classList.add('on');const r=el.getBoundingClientRect(),w=tt.offsetWidth,h=tt.offsetHeight;
+  let x=Math.min(Math.max(8,r.left+r.width/2-w/2),innerWidth-w-8),y=r.top-h-8;if(y<8)y=r.bottom+8;tt.style.left=x+'px';tt.style.top=y+'px'};
+ const hide=()=>{cur=null;tt.classList.remove('on')};
+ document.addEventListener('mouseover',e=>{const el=e.target.closest&&e.target.closest('[data-tip]');el?show(el):hide()});
+ document.addEventListener('focusin',e=>{const el=e.target.closest&&e.target.closest('[data-tip]');el?show(el):hide()});
+ document.addEventListener('focusout',hide);
+ document.addEventListener('click',e=>{const el=e.target.closest&&e.target.closest('[data-tip]');if(el&&el!==cur)show(el);else hide()});
+ addEventListener('scroll',hide,{passive:true});
+})();
 </script>
 </body>
 </html>
