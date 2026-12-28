@@ -7,179 +7,212 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='50' fill='%234da6ff'/><text x='50' y='72' font-size='70' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='white'>d</text></svg>">
 <meta name="description" content="Live results of an AI agent trading a simulated (paper) IBKR account.">
 <style>
-:root{--bg:#0b0f17;--card:#121826;--card2:#171f31;--line:#232d44;--tx:#e6ebf5;--mut:#8b97b3;--acc:#5b8cff;--up:#2ecc8f;--dn:#ff5d6c;--warn:#f5b84b}
+:root{--bg:#fff;--head:#f6f6f6;--line:#e6e6e6;--line2:#efefef;--tx:#111;--mut:#6b6b6b;--acc:#3b82f6;--blue:#2f8cf0;--up:#15803d;--dn:#dc2626;--pill:#ececec}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(1200px 600px at 10% -10%,#16224a55,transparent),radial-gradient(900px 500px at 100% 0,#2b1a4a44,transparent),var(--bg);color:var(--tx);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-.wrap{max-width:1120px;margin:0 auto;padding:28px 18px 60px}
-header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:22px}
-h1{font-size:26px;margin:0;letter-spacing:-.02em}
-h1{display:flex;align-items:center;gap:10px}.logo{width:34px;height:34px;flex:none}
-h1 span{color:#4da6ff}
-.badge{font-size:12px;padding:4px 10px;border:1px solid var(--line);border-radius:99px;color:var(--warn);background:#f5b84b14}
-.sub{color:var(--mut);font-size:13px}
-h2{font-size:13px;text-transform:uppercase;letter-spacing:.1em;color:var(--mut);margin:34px 0 12px;font-weight:600}
-.grid{display:grid;gap:14px}
-.kpis{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
-.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:16px;padding:16px 18px}
-.k{color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.08em}
-.v{font-size:28px;font-weight:650;margin-top:4px;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
-.s{font-size:12.5px;color:var(--mut);margin-top:2px}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding:24px 20px 56px}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:20px}
+h1{font-size:24px;margin:0;font-weight:650;letter-spacing:-.02em;display:flex;align-items:center;gap:10px;color:var(--blue)}
+.logo{width:32px;height:32px;flex:none}
+.sub{color:var(--mut);font-size:13px;margin-top:2px}
+.badge{font-size:12px;padding:4px 11px;border:1px solid #f0d9a8;border-radius:99px;color:#92600a;background:#fff8e6}
+.panel{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:22px;background:#fff;min-width:0}
+.ph{background:var(--head);color:var(--mut);font-size:17px;padding:12px 24px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}
+.ph small{font-size:13px}
+.pb{padding:20px 24px}
+.pb.flush{padding:0}
+b,strong{font-weight:650}
 .up{color:var(--up)}.dn{color:var(--dn)}
-.note{border-left:3px solid var(--warn);background:#f5b84b0f;padding:10px 14px;border-radius:8px;color:#e9d7ae;font-size:14px}
-svg{width:100%;height:auto;display:block}
-.legend{display:flex;gap:16px;font-size:12.5px;color:var(--mut);margin:0 0 6px}
-.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
-table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
-th{font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);text-align:left;font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line)}
-td{padding:10px;border-bottom:1px solid #1a2236}
+/* summary */
+.sum{display:grid;grid-template-columns:1fr 1fr}
+.sum>div{padding:20px 24px;display:grid;gap:22px;align-content:start}
+.sum>div+div{border-left:1px solid var(--line)}
+.sl{display:flex;gap:14px;align-items:flex-start;font-size:16px}
+.sl svg{flex:none;width:26px;height:26px;stroke:#222;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;margin-top:-1px}
+/* metrics */
+.metrics{display:grid;grid-template-columns:repeat(3,1fr)}
+.cell{padding:18px 24px 0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-height:128px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.cell:nth-child(3n){border-right:0}.cell:nth-last-child(-n+3){border-bottom:0}
+.lab{font-size:17px;display:inline-block;border-bottom:1px dotted #222;align-self:flex-start;line-height:1.25}
+.big{font-size:34px;font-weight:500;letter-spacing:-.02em;margin:6px 0 10px;font-variant-numeric:tabular-nums}
+.cell .note2{font-size:13px;color:var(--mut);margin:-6px 0 14px}
+.cell svg.sp{width:calc(100% + 48px);margin:0 -24px;height:52px;display:block}
+/* tables */
+table{width:100%;border-collapse:collapse;font-size:14.5px;font-variant-numeric:tabular-nums}
+th{font-size:12.5px;color:var(--mut);text-align:left;font-weight:500;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:12px;border-bottom:1px solid var(--line2);white-space:nowrap}
 tr:last-child td{border-bottom:0}
-td.r,th.r{text-align:right}td,th{white-space:nowrap}td:has(p),.row td{white-space:normal}
+td:first-child,th:first-child{padding-left:24px}td:last-child,th:last-child{padding-right:24px}
+td.r,th.r{text-align:right}
+tr.tot td{background:var(--head);font-weight:650}
 .scroll{overflow-x:auto}
-#open table{font-size:13px}#open td,#open th{padding:8px 5px}#open th{letter-spacing:.03em;font-size:11px}
-.pos{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
-.sym{font-weight:700;font-size:18px}
-.pill{display:inline-block;font-size:11px;padding:2px 8px;border-radius:99px;border:1px solid var(--line);color:var(--mut);margin-left:6px;vertical-align:2px}
-.pill.buy{color:var(--up);border-color:#2ecc8f55}.pill.sell{color:var(--dn);border-color:#ff5d6c55}
-.tl{display:grid;gap:12px}
-.ev{display:grid;grid-template-columns:130px 1fr;gap:14px}
-.ev time{color:var(--mut);font-size:12.5px;font-variant-numeric:tabular-nums}
-.ev p{margin:4px 0 0;color:#c4cde2;font-size:13.5px}
-.bar{height:6px;border-radius:9px;background:#1d2740;margin-top:12px;position:relative;overflow:hidden}
-.bar b{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,var(--acc),#b88bff);border-radius:9px}
+.cn{display:block;color:var(--mut);font-size:12.5px;font-weight:400}
+.fn{font-size:13px;color:var(--mut);padding:12px 24px 18px;line-height:1.6}
+.alloc{display:flex;height:10px;border-radius:9px;overflow:hidden;background:var(--pill);margin:0 0 8px}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--mut);margin:0 0 14px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+/* chart */
+svg.ch{width:100%;height:auto;display:block}
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.card{border:1px solid var(--line);border-radius:10px;padding:18px 18px 16px}
+.card h3{margin:0 0 10px;font-size:19px;font-weight:650}
+.pill{display:inline-block;font-size:13px;padding:3px 11px;border-radius:99px;background:var(--pill);color:#222;margin:0 6px 6px 0}
+.pill.buy{background:#dcfce7;color:#166534}.pill.sell{background:#fee2e2;color:#991b1b}
+.card .lab2{color:var(--mut);margin-top:12px}
+.card .val{font-size:30px;font-weight:650;letter-spacing:-.02em;line-height:1.15}
+.card p{margin:10px 0 0;font-size:13px;color:var(--mut)}
+/* tabs / log */
+.tabs{display:flex;gap:4px}
+.tab{background:none;border:0;color:var(--mut);padding:2px 10px;font:inherit;cursor:pointer;border-radius:8px}
+.tab.on{color:var(--tx);background:#fff;box-shadow:0 0 0 1px var(--line)}
+.ev{display:grid;grid-template-columns:140px 1fr;gap:14px;padding:14px 0;border-bottom:1px solid var(--line2)}
+.ev:last-child{border-bottom:0}
+.ev time{color:var(--mut);font-size:13px}
+.ev p{margin:4px 0 0;color:#333;font-size:14px}
 .empty{color:var(--mut);padding:18px;text-align:center}
-footer{margin-top:44px;color:var(--mut);font-size:12.5px;border-top:1px solid var(--line);padding-top:16px}
-.strip{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-bottom:14px}
-.strip .v{font-size:23px}
-.main{display:grid;grid-template-columns:minmax(0,2fr) minmax(280px,1fr);gap:14px;align-items:start}
-.col{display:grid;gap:14px;min-width:0;grid-template-columns:minmax(0,1fr)}.card{min-width:0}
-.ch{font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--mut);font-weight:600;margin-bottom:10px}
-.tabs{display:flex;gap:6px;margin-bottom:12px;border-bottom:1px solid var(--line)}
-.tab{background:none;border:0;color:var(--mut);padding:8px 14px;font:600 13px system-ui;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
-.tab.on{color:var(--tx);border-color:var(--acc)}
-.row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #1a2236;font-size:14px;font-variant-numeric:tabular-nums}
+.row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line2);font-size:15px}
 .row:last-child{border-bottom:0}
-.cn{display:block;color:var(--mut);font-size:12px;font-weight:400;margin-top:1px}
-.row small{display:block;color:var(--mut);font-size:12px;margin-top:2px;max-width:34ch}
-@media(max-width:900px){.main{grid-template-columns:1fr}}
-@media(max-width:640px){.ev{grid-template-columns:1fr;gap:2px}.v{font-size:24px}}
+footer{color:var(--mut);font-size:12.5px;margin-top:6px;line-height:1.6}
+@media(max-width:860px){.sum,.metrics{grid-template-columns:1fr}.sum>div+div{border-left:0;border-top:1px solid var(--line)}.cell{border-right:0!important;border-bottom:1px solid var(--line)!important}.ev{grid-template-columns:1fr;gap:2px}}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
-  <div><h1><svg class="logo" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="#4da6ff"/><text x="50" y="72" font-size="70" font-family="sans-serif" font-weight="700" text-anchor="middle" fill="white">d</text></svg> <span>AI Trading</span></h1><div class="sub" id="upd"></div></div>
+  <div><h1><svg class="logo" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="#4da6ff"/><text x="50" y="72" font-size="70" font-family="sans-serif" font-weight="700" text-anchor="middle" fill="white">d</text></svg>AI Trading</h1><div class="sub" id="upd"></div></div>
   <span class="badge">PAPER MONEY · simulated IBKR account</span>
 </header>
-<div class="grid kpis strip" id="kpis"></div>
 
-<div class="main">
-  <div class="col">
-    <div class="card"><div class="ch">Positions</div><div class="scroll" id="open"></div></div>
-    <div class="card">
-      <div class="ch">Account value</div>
-      <div class="legend"><span><i style="background:var(--acc)"></i>Account (EUR)</span><span><i style="background:var(--warn)"></i>Start value</span><span><i style="background:#b88bff"></i>Equal-weight buy &amp; hold of allowed stocks (%, right axis)</span></div>
-      <div id="chart"></div>
-    </div>
-  </div>
-  <div class="col">
-    <div class="card"><div class="ch">Watchlist <span style="text-transform:none;letter-spacing:0;font-weight:400">· sorted by price change, not a ranking</span></div><div id="watch"></div></div>
-    <div class="card"><div class="ch">Statistics</div><div id="stats"></div><div class="note" id="verdict" style="margin-top:12px"></div></div>
-  </div>
+<div class="panel"><div class="ph">Summary</div><div class="sum" id="sum"></div></div>
+
+<div class="panel"><div class="ph">Metrics</div><div class="metrics" id="metrics"></div></div>
+
+<div class="panel"><div class="ph">Positions</div><div class="pb" style="padding-bottom:6px"><div id="alloc"></div></div><div class="scroll" id="open"></div><div class="fn" id="posfn"></div></div>
+
+<div class="panel"><div class="ph">Account value</div><div class="pb">
+  <div class="legend"><span><i style="background:var(--acc)"></i>Account (EUR)</span><span><i style="background:#f59e0b"></i>Start value</span><span><i style="background:#a78bfa"></i>Equal-weight buy &amp; hold of allowed stocks (%, right axis)</span></div>
+  <div id="chart"></div></div></div>
+
+<div class="panel"><div class="ph">Watchlist <small>sorted by price change, not a ranking</small></div><div class="pb"><div class="cards" id="watch"></div></div></div>
+
+<div class="panel"><div class="ph"><div class="tabs"><button class="tab on" data-t="dec">Orders &amp; reasoning</button><button class="tab" data-t="closed">Closed trades</button></div><small id="verdict"></small></div>
+  <div class="pb" id="pane-dec"><div id="dec"></div></div>
+  <div class="scroll" id="pane-closed" style="display:none"><div id="closed"></div></div>
 </div>
 
-<div class="card" style="margin-top:14px">
-  <div class="tabs"><button class="tab on" data-t="dec">Orders &amp; reasoning</button><button class="tab" data-t="closed">Closed trades</button></div>
-  <div id="pane-dec"><div class="tl" id="dec"></div></div>
-  <div id="pane-closed" class="scroll" style="display:none"><div id="closed"></div></div>
-</div>
-
-<footer>
-  An AI agent proposes and places at most one small order per run under hard limits (per-order cap, ATR-based stop, 2:1 take-profit, max 3 positions). Everything here is <b>simulated money</b>; costs are modelled from real IBKR fees. Results over a few days or a few trades prove nothing about whether a strategy works. Not investment advice.
-</footer>
+<footer>An AI agent proposes and places at most one small order per run under hard limits (per-order cap, ATR-based stop, 2:1 take-profit, max 3 positions). Everything here is <b>simulated money</b>; costs are modelled from real IBKR fees. Results over a few days or a few trades prove nothing about whether a strategy works. Not investment advice.</footer>
 </div>
 <script>
-const D={"updated": "2026-12-29 00:29", "start": 1260.08, "curve": [{"d": "2026-12-28", "v": 1261.0, "bench": 0.0}, {"d": "2026-12-29", "v": 1261.0, "bench": -0.03350911614827812}], "value": 1261.0, "cash": 999.55, "summary": {"n": 0}, "verdict": "No closed trades yet, so nothing can be said about the agent.", "min_trades": 30, "closed": [], "open": [{"symbol": "FRE", "qty": 5, "bought": "2026-12-28", "buy": 52.14, "cost": 52.74, "price": 52.29, "pnl": -2.250000000000014, "pnl_pct": -0.8532423208191142, "target": null}], "decisions": [{"time": "2026-12-28T12:08:04", "symbol": "FRE", "action": "BUY", "qty": 5, "price": 52.17, "status": "filled", "reason": "Live quote 52.16/52.18, tight spread. Q3 core EPS +14% and raised guidance, forward P/E ~14, average analyst target ~62 (from earlier notes). Defensive healthcare, ~26% of cash. Exit/review if price falls below ~47 (-10%), guidance is cut, or price nears ~60; review at FY results 24 Feb 2027."}, {"time": "2026-12-28T12:02:50", "symbol": "FRE", "action": "BUY", "qty": 5, "price": 52.18, "status": "failed", "reason": "Saw: live quote 52.17/52.18, 2026 outlook raised after Q3 beat, forward P/E ~14.3, avg analyst target 61.60 (low 54). Why FRE: defensive, liquid, ~18% to avg target, ~261 EUR fits limits. Exit: close below ~48 (-8%), guidance cut or serious Kabi FDA problem, or price near 60; review around results ~24 Feb 2027."}, {"time": "2026-12-28T11:52:10", "symbol": "FRE", "action": "BUY", "qty": 5, "price": 52.21, "status": "placed", "reason": "Live quote 52.20/52.22, ~261 EUR (26% of cash). Defensive healthcare; average target of nine banks ~63 EUR (aktiencheck), price recovered from 50.88 on 10 Dec. Risks: already +46% from June low, Kabi US quality issues. Exit: close below ~48, a guidance cut or material FDA action, or near 60-63; review at FY results in Feb 2027."}, {"time": "2026-12-28T11:49:12", "symbol": "FRE", "action": "BUY", "qty": 6, "price": null, "status": "rejected", "reason": "Saw: live quote 52.165, tight spread; Q3 2026 core EPS +14%, guidance raised twice, ~13.7x 2027 EPS, nine bank targets 58-67 (avg ~63). Why FRE: defensive, reasonable valuation, above 50/200-day averages, not chasing today's defense move. Size ~313 EUR, 31% of cash. Exit: review on a close below ~47 (-10%), weak 2027 outlook in Feb results or worse Kabi FDA/margin news; take profit near 60-63."}], "watch": [{"symbol": "DEFS", "added": "2026-12-28", "price_at_add": 6.371, "now": 6.38, "reason": "Defence ETF, +2.4% today at 6.37; diversified way to follow the sector rebound", "trigger": "3+ days of stored prices confirm uptrend, holding above 6.30"}, {"symbol": "HAG", "added": "2026-12-28", "price_at_add": 97.64, "now": 96.88, "reason": "New 52-week high on 28 Dec (old high 96.70, now 97.92); no company news found, sector move; about 14% above its 50-day line (85.59)", "trigger": "2+ daily closes above 96.70 with price holding, or pullback to 94-95 that stabilises"}, {"symbol": "R3NK", "added": "2026-12-28", "price_at_add": 39.595, "now": 40.155, "reason": "Rebound: about 36.70 on 21 Dec (news report) to 39.6 on 28 Dec; cause of today's +2% not confirmed", "trigger": "holds above 39 for 2-3 days with an identified catalyst, or pullback to about 38 that stabilises"}], "companies": {"ABEA": {"name": "Alphabet", "about": "US tech group behind Google search, YouTube, Android and Google Cloud (Xetra EUR line)."}, "AIR": {"name": "Airbus", "about": "European aircraft maker (A320, A350) that also builds helicopters, defense and space systems; France/Germany."}, "AMZ": {"name": "Amazon", "about": "US e-commerce and cloud (AWS) giant (Xetra EUR line)."}, "APC": {"name": "Apple", "about": "US maker of the iPhone, Mac and services such as the App Store (Xetra EUR line)."}, "AVIO": {"name": "Avio", "about": "Italian maker of Vega launch rockets and solid-fuel propulsion for space and defense."}, "BAYN": {"name": "Bayer", "about": "German pharma and crop-science company (prescription drugs, Roundup maker)."}, "BESI": {"name": "BE Semiconductor", "about": "Dutch maker of chip assembly (packaging) equipment for the semiconductor industry."}, "CAP": {"name": "Capgemini", "about": "French IT consulting and outsourcing group serving large companies worldwide."}, "DEFS": {"name": "Amundi STOXX Europe Defense ETF", "about": "ETF holding a basket of listed European defense companies."}, "DFEU": {"name": "iShares Europe Defence ETF", "about": "ETF tracking European defense and aerospace-defense companies."}, "DSY": {"name": "Dassault Syst\u00e8mes", "about": "French software for 3D design, simulation and product lifecycle (CATIA, SOLIDWORKS)."}, "ETL": {"name": "Eutelsat", "about": "French satellite operator (TV broadcasting, connectivity, OneWeb network)."}, "FME": {"name": "Fresenius Medical Care", "about": "German provider of kidney dialysis clinics and equipment."}, "FRE": {"name": "Fresenius", "about": "German healthcare group: Kabi (generic injectables and nutrition) and Helios hospitals."}, "HAG": {"name": "Hensoldt", "about": "German maker of radar, sensors and electronic warfare systems for defense."}, "HO": {"name": "Thales", "about": "French defense, aerospace and security electronics group."}, "IFX": {"name": "Infineon", "about": "German chipmaker focused on power semiconductors for cars and industry."}, "JEDI": {"name": "VanEck Space Innovators ETF", "about": "ETF holding companies in space and satellite businesses worldwide."}, "KGX": {"name": "Kion Group", "about": "German maker of forklifts and warehouse automation (Linde, STILL, Dematic)."}, "LDO": {"name": "Leonardo", "about": "Italian defense and aerospace group (helicopters, aircraft parts, electronics)."}, "LR": {"name": "Legrand", "about": "French maker of electrical switches, wiring and data-center equipment."}, "MRK": {"name": "Merck KGaA", "about": "German science and technology group: healthcare, life-science tools and electronics materials."}, "NEM": {"name": "Nemetschek", "about": "German software for architecture, engineering and construction (Allplan, Graphisoft)."}, "NVD": {"name": "Nvidia", "about": "US designer of AI and graphics chips (Xetra EUR line)."}, "OHB": {"name": "OHB", "about": "German builder of satellites and space systems (Bremen)."}, "R3NK": {"name": "Renk", "about": "German maker of gearboxes and drive systems for tanks and naval vessels."}, "RHM": {"name": "Rheinmetall", "about": "German defense group: ammunition, armored vehicles, air defense."}, "SAF": {"name": "Safran", "about": "French maker of aircraft engines (with GE), landing gear and defense electronics."}, "SAP": {"name": "SAP", "about": "German business-software company (ERP and cloud for large enterprises)."}, "SIE": {"name": "Siemens", "about": "German industrial group: automation, electrification and rail technology."}, "SOP": {"name": "Sopra Steria", "about": "French IT services and digital consulting company."}, "STMPA": {"name": "STMicroelectronics", "about": "Franco-Italian chipmaker for cars, industry and consumer electronics."}, "SU": {"name": "Schneider Electric", "about": "French maker of energy management and industrial automation equipment."}}};
+const D={"updated": "2026-12-29 00:31", "start": 1260.08, "curve": [{"d": "2026-12-28", "v": 1261.0, "bench": 0.0}, {"d": "2026-12-29", "v": 1261.0, "bench": -0.03350911614827812}], "value": 1261.0, "cash": 999.55, "summary": {"n": 0}, "verdict": "No closed trades yet, so nothing can be said about the agent.", "min_trades": 30, "closed": [], "open": [{"symbol": "FRE", "qty": 5, "bought": "2026-12-28", "buy": 52.14, "cost": 52.74, "price": 52.29, "pnl": -2.250000000000014, "pnl_pct": -0.8532423208191142, "target": null}], "decisions": [{"time": "2026-12-28T12:08:04", "symbol": "FRE", "action": "BUY", "qty": 5, "price": 52.17, "status": "filled", "reason": "Live quote 52.16/52.18, tight spread. Q3 core EPS +14% and raised guidance, forward P/E ~14, average analyst target ~62 (from earlier notes). Defensive healthcare, ~26% of cash. Exit/review if price falls below ~47 (-10%), guidance is cut, or price nears ~60; review at FY results 24 Feb 2027."}, {"time": "2026-12-28T12:02:50", "symbol": "FRE", "action": "BUY", "qty": 5, "price": 52.18, "status": "failed", "reason": "Saw: live quote 52.17/52.18, 2026 outlook raised after Q3 beat, forward P/E ~14.3, avg analyst target 61.60 (low 54). Why FRE: defensive, liquid, ~18% to avg target, ~261 EUR fits limits. Exit: close below ~48 (-8%), guidance cut or serious Kabi FDA problem, or price near 60; review around results ~24 Feb 2027."}, {"time": "2026-12-28T11:52:10", "symbol": "FRE", "action": "BUY", "qty": 5, "price": 52.21, "status": "placed", "reason": "Live quote 52.20/52.22, ~261 EUR (26% of cash). Defensive healthcare; average target of nine banks ~63 EUR (aktiencheck), price recovered from 50.88 on 10 Dec. Risks: already +46% from June low, Kabi US quality issues. Exit: close below ~48, a guidance cut or material FDA action, or near 60-63; review at FY results in Feb 2027."}, {"time": "2026-12-28T11:49:12", "symbol": "FRE", "action": "BUY", "qty": 6, "price": null, "status": "rejected", "reason": "Saw: live quote 52.165, tight spread; Q3 2026 core EPS +14%, guidance raised twice, ~13.7x 2027 EPS, nine bank targets 58-67 (avg ~63). Why FRE: defensive, reasonable valuation, above 50/200-day averages, not chasing today's defense move. Size ~313 EUR, 31% of cash. Exit: review on a close below ~47 (-10%), weak 2027 outlook in Feb results or worse Kabi FDA/margin news; take profit near 60-63."}], "watch": [{"symbol": "DEFS", "added": "2026-12-28", "price_at_add": 6.371, "now": 6.38, "reason": "Defence ETF, +2.4% today at 6.37; diversified way to follow the sector rebound", "trigger": "3+ days of stored prices confirm uptrend, holding above 6.30"}, {"symbol": "HAG", "added": "2026-12-28", "price_at_add": 97.64, "now": 96.88, "reason": "New 52-week high on 28 Dec (old high 96.70, now 97.92); no company news found, sector move; about 14% above its 50-day line (85.59)", "trigger": "2+ daily closes above 96.70 with price holding, or pullback to 94-95 that stabilises"}, {"symbol": "R3NK", "added": "2026-12-28", "price_at_add": 39.595, "now": 40.155, "reason": "Rebound: about 36.70 on 21 Dec (news report) to 39.6 on 28 Dec; cause of today's +2% not confirmed", "trigger": "holds above 39 for 2-3 days with an identified catalyst, or pullback to about 38 that stabilises"}], "companies": {"ABEA": {"name": "Alphabet", "about": "US tech group behind Google search, YouTube, Android and Google Cloud (Xetra EUR line)."}, "AIR": {"name": "Airbus", "about": "European aircraft maker (A320, A350) that also builds helicopters, defense and space systems; France/Germany."}, "AMZ": {"name": "Amazon", "about": "US e-commerce and cloud (AWS) giant (Xetra EUR line)."}, "APC": {"name": "Apple", "about": "US maker of the iPhone, Mac and services such as the App Store (Xetra EUR line)."}, "AVIO": {"name": "Avio", "about": "Italian maker of Vega launch rockets and solid-fuel propulsion for space and defense."}, "BAYN": {"name": "Bayer", "about": "German pharma and crop-science company (prescription drugs, Roundup maker)."}, "BESI": {"name": "BE Semiconductor", "about": "Dutch maker of chip assembly (packaging) equipment for the semiconductor industry."}, "CAP": {"name": "Capgemini", "about": "French IT consulting and outsourcing group serving large companies worldwide."}, "DEFS": {"name": "Amundi STOXX Europe Defense ETF", "about": "ETF holding a basket of listed European defense companies."}, "DFEU": {"name": "iShares Europe Defence ETF", "about": "ETF tracking European defense and aerospace-defense companies."}, "DSY": {"name": "Dassault Syst\u00e8mes", "about": "French software for 3D design, simulation and product lifecycle (CATIA, SOLIDWORKS)."}, "ETL": {"name": "Eutelsat", "about": "French satellite operator (TV broadcasting, connectivity, OneWeb network)."}, "FME": {"name": "Fresenius Medical Care", "about": "German provider of kidney dialysis clinics and equipment."}, "FRE": {"name": "Fresenius", "about": "German healthcare group: Kabi (generic injectables and nutrition) and Helios hospitals."}, "HAG": {"name": "Hensoldt", "about": "German maker of radar, sensors and electronic warfare systems for defense."}, "HO": {"name": "Thales", "about": "French defense, aerospace and security electronics group."}, "IFX": {"name": "Infineon", "about": "German chipmaker focused on power semiconductors for cars and industry."}, "JEDI": {"name": "VanEck Space Innovators ETF", "about": "ETF holding companies in space and satellite businesses worldwide."}, "KGX": {"name": "Kion Group", "about": "German maker of forklifts and warehouse automation (Linde, STILL, Dematic)."}, "LDO": {"name": "Leonardo", "about": "Italian defense and aerospace group (helicopters, aircraft parts, electronics)."}, "LR": {"name": "Legrand", "about": "French maker of electrical switches, wiring and data-center equipment."}, "MRK": {"name": "Merck KGaA", "about": "German science and technology group: healthcare, life-science tools and electronics materials."}, "NEM": {"name": "Nemetschek", "about": "German software for architecture, engineering and construction (Allplan, Graphisoft)."}, "NVD": {"name": "Nvidia", "about": "US designer of AI and graphics chips (Xetra EUR line)."}, "OHB": {"name": "OHB", "about": "German builder of satellites and space systems (Bremen)."}, "R3NK": {"name": "Renk", "about": "German maker of gearboxes and drive systems for tanks and naval vessels."}, "RHM": {"name": "Rheinmetall", "about": "German defense group: ammunition, armored vehicles, air defense."}, "SAF": {"name": "Safran", "about": "French maker of aircraft engines (with GE), landing gear and defense electronics."}, "SAP": {"name": "SAP", "about": "German business-software company (ERP and cloud for large enterprises)."}, "SIE": {"name": "Siemens", "about": "German industrial group: automation, electrification and rail technology."}, "SOP": {"name": "Sopra Steria", "about": "French IT services and digital consulting company."}, "STMPA": {"name": "STMicroelectronics", "about": "Franco-Italian chipmaker for cars, industry and consumer electronics."}, "SU": {"name": "Schneider Electric", "about": "French maker of energy management and industrial automation equipment."}}};
 const $=id=>document.getElementById(id);
 const eur=(x,d=2)=>x==null?'–':new Intl.NumberFormat('en-IE',{style:'currency',currency:'EUR',minimumFractionDigits:d,maximumFractionDigits:d}).format(x);
 const pct=x=>x==null?'–':(x>=0?'+':'')+x.toFixed(2)+'%';
 const cls=x=>x==null?'':x>0?'up':x<0?'dn':'';
 const co=sym=>D.companies[sym]||null;
-const coName=sym=>co(sym)?`<small class="cn">${esc(co(sym).name)}</small>`:'';
+const coName=sym=>co(sym)?`<span class="cn">${esc(co(sym).name)}</span>`:'';
 const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const B=t=>`<b>${t}</b>`;
 $('upd').textContent='Updated '+D.updated+' · start value '+eur(D.start);
 $('verdict').textContent=D.verdict;
 
-// Summary strip + statistics
 const s=D.summary,v=D.value,pl=v==null?null:v-D.start,plp=pl==null?null:pl/D.start*100;
-const inv=D.open.reduce((a,p)=>a+(p.price?p.price*p.qty:0),0);
-const k=(a,b,c,cl='')=>`<div class="card"><div class="k">${a}</div><div class="v ${cl}">${b}</div><div class="s ${cl}">${c}</div></div>`;
-$('kpis').innerHTML=
- k('Net liquidation',eur(v),'start '+eur(D.start))+
- k('Total P/L',pl==null?'–':(pl>=0?'+':'')+eur(pl),pct(plp),cls(pl))+
- k('Cash',eur(D.cash),v?(D.cash/v*100).toFixed(1)+'% of account':'')+
- k('Invested',eur(inv),D.open.length+' of 3 positions')+
- k('Realized (net)',s.n?(s.total>=0?'+':'')+eur(s.total):'–',s.n?'fees '+eur(s.fees):'no closed trades',s.n?cls(s.total):'');
-const row=(a,b)=>`<div class="row"><span>${a}</span><b>${b}</b></div>`;
-$('stats').innerHTML=row('Closed trades',s.n)+row('Win rate',s.n?s.win_rate.toFixed(0)+'%':'–')+row('Avg win / loss',s.n?eur(s.avg_win)+' / '+eur(s.avg_loss):'–')+row('Avg holding',s.n?s.avg_days.toFixed(1)+' d':'–')+row('Days tracked',D.curve.length);
+const rows=D.open.map(p=>({...p,mv:p.price?p.price*p.qty:null}));
+const inv=rows.reduce((a,r)=>a+(r.mv||0),0),upl=rows.reduce((a,r)=>a+(r.pnl||0),0),cost=rows.reduce((a,r)=>a+r.cost*r.qty,0);
+const tot=v||inv+(D.cash||0),w=x=>tot?x/tot*100:0;
+
+// Summary
+const ic={
+ bars:'<svg viewBox="0 0 26 26"><path d="M3 23h20M6 23v-8h4v8M11 23V6h4v17M16 23v-12h4v12"/></svg>',
+ wallet:'<svg viewBox="0 0 26 26"><rect x="3" y="7" width="20" height="14" rx="3"/><path d="M3 11h20M17 16h3"/></svg>',
+ target:'<svg viewBox="0 0 26 26"><circle cx="13" cy="13" r="9"/><circle cx="13" cy="13" r="3"/><path d="M13 2v4M13 20v4M2 13h4M20 13h4"/></svg>',
+ check:'<svg viewBox="0 0 26 26"><circle cx="13" cy="13" r="10"/><path d="M8 13.5l3.5 3.5L18 10"/></svg>',
+ clock:'<svg viewBox="0 0 26 26"><circle cx="13" cy="13" r="10"/><path d="M13 7v6l4 3"/></svg>',
+ eye:'<svg viewBox="0 0 26 26"><path d="M2 13s4-7 11-7 11 7 11 7-4 7-11 7S2 13 2 13z"/><circle cx="13" cy="13" r="3"/></svg>'};
+const L=(i,t)=>`<div class="sl">${ic[i]}<span>${t}</span></div>`;
+const big=rows.slice().sort((a,b)=>(b.mv||0)-(a.mv||0))[0];
+const wl=D.watch.map(x=>({...x,ch:x.now&&x.price_at_add?(x.now/x.price_at_add-1)*100:null})).filter(x=>x.ch!=null).sort((a,b)=>b.ch-a.ch);
+$('sum').innerHTML=
+ `<div>${L('bars',`Account value is ${B(eur(v))}, ${B(`<span class="${cls(pl)}">${pl==null?'–':(pl>=0?'+':'')+eur(pl)} (${pct(plp)})</span>`)} against the start value of ${eur(D.start)}.`)}
+  ${L('target',big?`${B(esc(big.symbol))}${co(big.symbol)?' ('+esc(co(big.symbol).name)+')':''} is the largest position at ${B(w(big.mv).toFixed(1)+'%')} of the account.`:'No open positions right now.')}
+  ${L('wallet',`${B(w(D.cash||0).toFixed(1)+'%')} of the account is in cash (${B(eur(D.cash))}).`)}</div>
+ <div>${L('check',s.n?`${B(s.n)} closed trades, win rate ${B(s.win_rate.toFixed(0)+'%')}, net result ${B(`<span class="${cls(s.total)}">${eur(s.total)}</span>`)} after costs.`:`${B(0)} closed trades so far, so nothing can be said about the agent yet.`)}
+  ${L('clock',`Tracked for ${B(D.curve.length)} day${D.curve.length===1?'':'s'}; at least ${D.min_trades} closed trades are needed before the numbers mean something.`)}
+  ${L('eye',wl.length?`Watching ${B(D.watch.length)} stocks; ${B(esc(wl[0].symbol))} moved the most (${B(`<span class="${cls(wl[0].ch)}">${pct(wl[0].ch)}</span>`)}).`:'The watchlist is empty.')}</div>`;
+
+// Metrics with sparklines
+function spark(vals,color){
+ if(!vals.length)return '';
+ const W=400,H=52,lo=Math.min(...vals),hi=Math.max(...vals),r=(hi-lo)||1;
+ const pts=vals.length===1?[vals[0],vals[0]]:vals;
+ const x=i=>i*W/(pts.length-1),y=z=>hi===lo?H*0.55:H-4-((z-lo)/r)*(H-14);
+ const d=pts.map((z,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(z).toFixed(1)).join('');
+ const id='g'+Math.random().toString(36).slice(2,8);
+ return `<svg class="sp" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${color}" stop-opacity=".35"/><stop offset="1" stop-color="${color}" stop-opacity=".02"/></linearGradient></defs><path d="${d}L${W} ${H}L0 ${H}Z" fill="url(#${id})"/><path d="${d}" fill="none" stroke="${color}" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>`;
+}
+const mc=(lab,val,note,sp,cl='')=>`<div class="cell"><div><span class="lab">${lab}</span><div class="big ${cl}">${val}</div>${note?`<div class="note2">${note}</div>`:''}</div>${sp||''}</div>`;
+const last=D.curve.length?D.curve[D.curve.length-1]:null;
+$('metrics').innerHTML=
+ mc('Net liquidation',eur(v),'start '+eur(D.start),spark(D.curve.map(p=>p.v),'#3b82f6'))+
+ mc('Total P/L',pl==null?'–':(pl>=0?'+':'')+eur(pl),pct(plp),spark(D.curve.map(p=>p.v-D.start),'#3b82f6'),cls(pl))+
+ mc('Buy &amp; hold benchmark',last?pct(last.bench):'–','equal-weight, all allowed stocks',spark(D.curve.map(p=>p.bench),'#a78bfa'))+
+ mc('Cash',eur(D.cash),w(D.cash||0).toFixed(1)+'% of account','')+
+ mc('Invested',eur(inv),rows.length+' of 3 positions','')+
+ mc('Realized (net)',s.n?(s.total>=0?'+':'')+eur(s.total):'–',s.n?'fees '+eur(s.fees):'no closed trades','',s.n?cls(s.total):'');
+
+// Positions
+(function(){
+ const cols=['#3b82f6','#a78bfa','#22c55e','#f59e0b','#ec4899'];
+ $('alloc').innerHTML=`<div class="alloc">`+rows.map((r,i)=>`<div title="${esc(r.symbol)} ${w(r.mv||0).toFixed(1)}%" style="width:${w(r.mv||0)}%;background:${cols[i%5]}"></div>`).join('')+`</div>
+  <div class="legend">`+rows.map((r,i)=>`<span><i style="background:${cols[i%5]}"></i>${esc(r.symbol)} ${w(r.mv||0).toFixed(1)}%</span>`).join('')+`<span><i style="background:#d4d4d4"></i>Cash ${w(D.cash||0).toFixed(1)}%</span></div>`;
+ const tr=r=>`<tr><td><b>${esc(r.symbol)}</b>${coName(r.symbol)}</td><td class="r">${r.qty}</td><td class="r">${r.cost.toFixed(2)}</td><td class="r">${r.price?.toFixed(2)??'–'}</td><td class="r">${eur(r.mv)}</td><td class="r ${cls(r.pnl)}">${r.pnl==null?'–':(r.pnl>=0?'+':'')+r.pnl.toFixed(2)}</td><td class="r ${cls(r.pnl_pct)}">${pct(r.pnl_pct)}</td><td class="r">${w(r.mv||0).toFixed(1)}%</td><td class="r">${r.target?r.target.toFixed(2):'–'}</td><td>${r.bought}</td></tr>`;
+ $('open').innerHTML=`<table><tr><th style="padding-left:24px">Symbol</th><th class="r">Qty</th><th class="r">Avg cost*</th><th class="r">Last</th><th class="r">Value</th><th class="r">P/L</th><th class="r">P/L %</th><th class="r">Weight</th><th class="r">Target</th><th>Opened</th></tr>`+
+  (rows.length?rows.map(tr).join(''):'<tr><td colspan="10" class="empty">No open positions.</td></tr>')+
+  `<tr><td style="padding-left:24px;color:var(--mut)"><b>Cash</b></td><td></td><td></td><td></td><td class="r">${eur(D.cash)}</td><td></td><td></td><td class="r">${w(D.cash||0).toFixed(1)}%</td><td></td><td></td></tr>
+  <tr class="tot"><td style="padding-left:24px">Total</td><td></td><td></td><td></td><td class="r">${eur(tot)}</td><td class="r ${cls(upl)}">${rows.length?(upl>=0?'+':'')+upl.toFixed(2):''}</td><td class="r ${cls(upl)}">${rows.length&&cost?pct(upl/cost*100):''}</td><td class="r">100%</td><td></td><td></td></tr></table>`;
+ $('posfn').innerHTML=rows.map(r=>co(r.symbol)?`<b>${esc(r.symbol)}</b> · ${esc(co(r.symbol).name)}: ${esc(co(r.symbol).about)}<br>`:'').join('')+'* includes the buy commission. Cash = account value minus positions. Last price is the latest daily snapshot.';
+})();
 
 // Chart
 (function(){
- const c=D.curve,W=1000,H=340,L=64,R=56,T=16,B=34;
+ const c=D.curve,W=1000,H=330,L=60,R=56,T=14,B2=32;
  if(!c.length){$('chart').innerHTML='<div class="empty">No data yet.</div>';return}
  const vals=c.map(p=>p.v).concat(D.start),lo=Math.min(...vals),hi=Math.max(...vals);
  const pad=Math.max((hi-lo)*.25,hi*.004),y0=lo-pad,y1=hi+pad;
  const bs=c.map(p=>p.bench),b0=Math.min(...bs,0),b1=Math.max(...bs,0),bp=Math.max((b1-b0)*.25,.4);
  const x=i=>c.length===1?(L+W-R)/2:L+i*(W-L-R)/(c.length-1);
- const y=z=>T+(1-(z-y0)/(y1-y0))*(H-T-B);
- const yb=z=>T+(1-(z-(b0-bp))/((b1+bp)-(b0-bp)))*(H-T-B);
+ const y=z=>T+(1-(z-y0)/(y1-y0))*(H-T-B2);
+ const yb=z=>T+(1-(z-(b0-bp))/((b1+bp)-(b0-bp)))*(H-T-B2);
  let g='';
- for(let i=0;i<=4;i++){const z=y0+(y1-y0)*i/4,yy=y(z);g+=`<line x1="${L}" x2="${W-R}" y1="${yy}" y2="${yy}" stroke="#232d44"/><text x="${L-8}" y="${yy+4}" text-anchor="end" fill="#8b97b3" font-size="12">${z.toFixed(0)}</text>`}
- for(let i=0;i<=4;i++){const z=(b0-bp)+((b1+bp)-(b0-bp))*i/4;g+=`<text x="${W-R+8}" y="${yb(z)+4}" fill="#b88bff" font-size="12" opacity=".8">${z.toFixed(1)}%</text>`}
+ for(let i=0;i<=4;i++){const z=y0+(y1-y0)*i/4,yy=y(z);g+=`<line x1="${L}" x2="${W-R}" y1="${yy}" y2="${yy}" stroke="#ececec"/><text x="${L-8}" y="${yy+4}" text-anchor="end" fill="#6b6b6b" font-size="12">${z.toFixed(0)}</text>`}
+ for(let i=0;i<=4;i++){const z=(b0-bp)+((b1+bp)-(b0-bp))*i/4;g+=`<text x="${W-R+8}" y="${yb(z)+4}" fill="#8b5cf6" font-size="12">${z.toFixed(1)}%</text>`}
  const step=Math.ceil(c.length/8);
- c.forEach((p,i)=>{if(i%step===0||i===c.length-1)g+=`<text x="${x(i)}" y="${H-10}" text-anchor="middle" fill="#8b97b3" font-size="12">${p.d.slice(5)}</text>`});
- g+=`<line x1="${L}" x2="${W-R}" y1="${y(D.start)}" y2="${y(D.start)}" stroke="#f5b84b" stroke-dasharray="5 5" opacity=".8"/>`;
+ c.forEach((p,i)=>{if(i%step===0||i===c.length-1)g+=`<text x="${x(i)}" y="${H-10}" text-anchor="middle" fill="#6b6b6b" font-size="12">${p.d.slice(5)}</text>`});
+ g+=`<line x1="${L}" x2="${W-R}" y1="${y(D.start)}" y2="${y(D.start)}" stroke="#f59e0b" stroke-dasharray="5 5"/>`;
  const path=(f,k)=>c.map((p,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+f(p[k]).toFixed(1)).join('');
  if(c.length>1){
-  g+=`<path d="${path(yb,'bench')}" fill="none" stroke="#b88bff" stroke-width="2" opacity=".8"/>`;
-  g+=`<defs><linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b8cff" stop-opacity=".35"/><stop offset="1" stop-color="#5b8cff" stop-opacity="0"/></linearGradient></defs>`;
-  g+=`<path d="${path(y,'v')}L${x(c.length-1)} ${H-B}L${x(0)} ${H-B}Z" fill="url(#gr)"/>`;
-  g+=`<path d="${path(y,'v')}" fill="none" stroke="#5b8cff" stroke-width="3" stroke-linejoin="round"/>`;
+  g+=`<path d="${path(yb,'bench')}" fill="none" stroke="#a78bfa" stroke-width="2"/>`;
+  g+=`<defs><linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b82f6" stop-opacity=".3"/><stop offset="1" stop-color="#3b82f6" stop-opacity="0"/></linearGradient></defs>`;
+  g+=`<path d="${path(y,'v')}L${x(c.length-1)} ${H-B2}L${x(0)} ${H-B2}Z" fill="url(#gr)"/>`;
+  g+=`<path d="${path(y,'v')}" fill="none" stroke="#3b82f6" stroke-width="2.5" stroke-linejoin="round"/>`;
  }
- c.forEach((p,i)=>{g+=`<circle cx="${x(i)}" cy="${y(p.v)}" r="5" fill="#0b0f17" stroke="#5b8cff" stroke-width="3"><title>${p.d}: ${eur(p.v)} (benchmark ${pct(p.bench)})</title></circle>`});
- let msg=c.length<2?'<div class="s" style="text-align:center;margin-top:6px">Only one day of data so far – the line appears once there are two or more.</div>':'';
- $('chart').innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Account value over time">${g}</svg>`+msg;
+ c.forEach((p,i)=>{g+=`<circle cx="${x(i)}" cy="${y(p.v)}" r="4.5" fill="#fff" stroke="#3b82f6" stroke-width="2.5"><title>${p.d}: ${eur(p.v)} (benchmark ${pct(p.bench)})</title></circle>`});
+ $('chart').innerHTML=`<svg class="ch" viewBox="0 0 ${W} ${H}" role="img" aria-label="Account value over time">${g}</svg>`+(c.length<2?'<div class="fn" style="text-align:center">Only one day of data so far – the line appears once there are two or more.</div>':'');
 })();
 
-// Positions (account style)
-(function(){
- const rows=D.open.map(p=>({...p,mv:p.price?p.price*p.qty:null}));
- const mv=rows.reduce((a,r)=>a+(r.mv||0),0),pnl=rows.reduce((a,r)=>a+(r.pnl||0),0),cost=rows.reduce((a,r)=>a+r.cost*r.qty,0);
- const tot=D.value||mv+(D.cash||0),w=x=>tot?x/tot*100:0;
- const cols=['#5b8cff','#b88bff','#2ecc8f','#f5b84b','#ff7ab6'];
- let alloc='<div style="display:flex;height:10px;border-radius:9px;overflow:hidden;margin:0 0 6px;background:#1d2740">'+
-  rows.map((r,i)=>`<div title="${esc(r.symbol)} ${w(r.mv||0).toFixed(1)}%" style="width:${w(r.mv||0)}%;background:${cols[i%5]}"></div>`).join('')+
-  `<div title="Cash ${w(D.cash||0).toFixed(1)}%" style="width:${w(D.cash||0)}%;background:#2a3550"></div></div>
-  <div class="legend" style="margin-bottom:12px">`+rows.map((r,i)=>`<span><i style="background:${cols[i%5]}"></i>${esc(r.symbol)} ${w(r.mv||0).toFixed(1)}%</span>`).join('')+`<span><i style="background:#2a3550"></i>Cash ${w(D.cash||0).toFixed(1)}%</span></div>`;
- const tr=r=>`<tr><td><b>${esc(r.symbol)}</b>${coName(r.symbol)}</td><td class="r">${r.qty}</td><td class="r">${r.cost.toFixed(2)}</td><td class="r">${r.price?.toFixed(2)??'–'}</td><td class="r">${eur(r.mv)}</td><td class="r ${cls(r.pnl)}">${r.pnl==null?'–':(r.pnl>=0?'+':'')+r.pnl.toFixed(2)}</td><td class="r ${cls(r.pnl_pct)}">${pct(r.pnl_pct)}</td><td class="r">${w(r.mv||0).toFixed(1)}%</td><td class="r">${r.target?r.target.toFixed(2):'–'}</td><td>${r.bought}</td></tr>`;
- $('open').innerHTML=alloc+`<table><tr><th>Symbol</th><th class="r">Qty</th><th class="r">Avg cost*</th><th class="r">Last</th><th class="r">Value</th><th class="r">P/L</th><th class="r">P/L %</th><th class="r">Weight</th><th class="r">Target</th><th>Opened</th></tr>`+
-  (rows.length?rows.map(tr).join(''):'<tr><td colspan="10" class="empty">No open positions.</td></tr>')+
-  `<tr style="color:var(--mut)"><td><b>Cash</b></td><td></td><td></td><td></td><td class="r">${eur(D.cash)}</td><td></td><td></td><td class="r">${w(D.cash||0).toFixed(1)}%</td><td></td><td></td></tr>
-  <tr style="background:#ffffff08"><td><b>Total</b></td><td></td><td></td><td></td><td class="r"><b>${eur(tot)}</b></td><td class="r ${cls(pnl)}"><b>${rows.length?(pnl>=0?'+':'')+pnl.toFixed(2):''}</b></td><td class="r ${cls(pnl)}">${rows.length&&cost?pct(pnl/cost*100):''}</td><td class="r">100%</td><td></td><td></td></tr></table>
-  <div class="s" style="margin-top:8px">${rows.map(r=>co(r.symbol)?`<br><b>${esc(r.symbol)}</b> · ${esc(co(r.symbol).name)}: ${esc(co(r.symbol).about)}`:'').join('')}<br>* includes the buy commission. Cash = account value minus positions. Last price is the latest daily snapshot.</div>`;
-})();
+// Watchlist cards
+const wsort=D.watch.slice().sort((a,b)=>{const f=w=>w.now&&w.price_at_add?(w.now/w.price_at_add-1)*100:-1e9;return f(b)-f(a)});
+$('watch').innerHTML=wsort.length?wsort.map(w=>{const ch=w.now&&w.price_at_add?(w.now/w.price_at_add-1)*100:null;return `<div class="card"><h3>${esc(co(w.symbol)?co(w.symbol).name:w.symbol)}</h3><span class="pill">${esc(w.symbol)}</span><div class="lab2">Price</div><div class="val">${w.now?.toFixed(2)??'–'} <span class="${cls(ch)}" style="font-size:15px;font-weight:500">${pct(ch)}</span></div>${co(w.symbol)?`<p>${esc(co(w.symbol).about)}</p>`:''}<p><b>Trigger:</b> ${esc(w.trigger)}</p></div>`}).join(''):'<div class="empty">Watchlist is empty.</div>';
 
 // Closed trades
-$('closed').innerHTML=D.closed.length?`<table><tr><th>Symbol</th><th>Bought</th><th>Sold</th><th class="r">Qty</th><th class="r">Buy</th><th class="r">Sell</th><th class="r">Net</th><th class="r">Net %</th><th class="r">Days</th></tr>`+
- D.closed.slice().reverse().map(t=>`<tr><td><b>${esc(t.symbol)}</b></td><td>${t.bought}</td><td>${t.sold}</td><td class="r">${t.qty}</td><td class="r">${t.buy.toFixed(2)}</td><td class="r">${t.sell.toFixed(2)}</td><td class="r ${cls(t.net)}">${(t.net>=0?'+':'')+t.net.toFixed(2)}</td><td class="r ${cls(t.net_pct)}">${pct(t.net_pct)}</td><td class="r">${t.days}</td></tr>`).join('')+'</table>':'<div class="empty">No closed trades yet.</div>';
+$('closed').innerHTML=D.closed.length?`<table><tr><th style="padding-left:24px">Symbol</th><th>Bought</th><th>Sold</th><th class="r">Qty</th><th class="r">Buy</th><th class="r">Sell</th><th class="r">Net</th><th class="r">Net %</th><th class="r">Days</th></tr>`+
+ D.closed.slice().reverse().map(t=>`<tr><td style="padding-left:24px"><b>${esc(t.symbol)}</b>${coName(t.symbol)}</td><td>${t.bought}</td><td>${t.sold}</td><td class="r">${t.qty}</td><td class="r">${t.buy.toFixed(2)}</td><td class="r">${t.sell.toFixed(2)}</td><td class="r ${cls(t.net)}">${(t.net>=0?'+':'')+t.net.toFixed(2)}</td><td class="r ${cls(t.net_pct)}">${pct(t.net_pct)}</td><td class="r">${t.days}</td></tr>`).join('')+'</table>':'<div class="empty">No closed trades yet.</div>';
 
-// Decisions
-$('dec').innerHTML=D.decisions.length?D.decisions.map(e=>`<div class="ev"><time>${e.time.replace('T',' ').slice(0,16)}</time><div><b>${esc(e.symbol)}</b>${co(e.symbol)?` <span class="s">${esc(co(e.symbol).name)}</span>`:''}<span class="pill ${e.action==='BUY'?'buy':'sell'}">${e.action} ${e.qty}${e.price?' @ '+e.price:''}</span><span class="pill">${esc(e.status)}</span><p>${esc(e.reason)}</p></div></div>`).join(''):'<div class="empty">No orders yet.</div>';
+// Order log
+$('dec').innerHTML=D.decisions.length?D.decisions.map(e=>`<div class="ev"><time>${e.time.replace('T',' ').slice(0,16)}</time><div><b>${esc(e.symbol)}</b> ${co(e.symbol)?`<span style="color:var(--mut)">${esc(co(e.symbol).name)}</span> `:''}<span class="pill ${e.action==='BUY'?'buy':'sell'}">${e.action} ${e.qty}${e.price?' @ '+e.price:''}</span><span class="pill">${esc(e.status)}</span><p>${esc(e.reason)}</p></div></div>`).join(''):'<div class="empty">No orders yet.</div>';
 
-// Watchlist
-const wch=w=>w.now&&w.price_at_add?(w.now/w.price_at_add-1)*100:-1e9;
-$('watch').innerHTML=D.watch.length?D.watch.slice().sort((a,b)=>wch(b)-wch(a)).map(w=>{const ch=w.now&&w.price_at_add?(w.now/w.price_at_add-1)*100:null;return `<div class="row"><span><b>${esc(w.symbol)}</b>${coName(w.symbol)}${co(w.symbol)?`<small>${esc(co(w.symbol).about)}</small>`:''}<small>Trigger: ${esc(w.trigger)}</small></span><span style="text-align:right">${w.now?.toFixed(2)??'–'}<small class="${cls(ch)}" style="margin-left:auto">${pct(ch)}</small></span></div>`}).join(''):'<div class="empty">Watchlist is empty.</div>';
 // Tabs
-document.querySelectorAll?.('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===b));['dec','closed'].forEach(t=>$('pane-'+t).style.display=t===b.dataset.t?'':'none')});
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===b));['dec','closed'].forEach(t=>$('pane-'+t).style.display=t===b.dataset.t?'':'none')});
 </script>
 </body>
 </html>
