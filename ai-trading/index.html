@@ -248,12 +248,12 @@ const acc=(l,r,body,col)=>`<details class="ac"${col?` style="border-left:4px sol
 const wchg=w=>w.now&&w.price_at_add?(w.now/w.price_at_add-1)*100:-1e9;
 const wsort=D.watch.slice().sort((a,b)=>((a.priority||99)-(b.priority||99))||a.symbol.localeCompare(b.symbol));
 const ranked=D.watch.some(w=>w.priority>0);
-$('watch').innerHTML=wsort.length?`<table class="wtab"><tr><th>Symbol</th><th class="r">Price</th><th class="r">Change</th><th>About</th><th>Trigger</th></tr>`+wsort.map(w=>{const ch=w.now&&w.price_at_add?(w.now/w.price_at_add-1)*100:null;
-  return `<tr><td><b>${esc(w.symbol)}</b>${coName(w.symbol)}</td><td class="r"><b>${w.now?.toFixed(2)??'–'}</b></td><td class="r ${cls(ch)}">${pct(ch)}</td><td class="wrapc">${co(w.symbol)?esc(co(w.symbol).about):''}${ranked&&w.priority>0?`<div class="sub"><b>#${w.priority}:</b> ${w.rank_reason?esc(w.rank_reason):'ranked by the agent'}</div>`:''}</td><td class="wrapc">${esc(w.trigger)}</td></tr>`}).join('')+'</table>':'<div class="empty">Watchlist is empty.</div>';
+$('watch').innerHTML=wsort.length?`<table class="wtab"><tr><th>Symbol</th><th class="r">Price</th><th class="r">Change</th><th>Rank</th><th>Trigger</th></tr>`+wsort.map(w=>{const ch=w.now&&w.price_at_add?(w.now/w.price_at_add-1)*100:null;
+  return `<tr><td><b>${esc(w.symbol)}</b>${coName(w.symbol)}</td><td class="r"><b>${w.now?.toFixed(2)??'–'}</b></td><td class="r ${cls(ch)}">${pct(ch)}</td><td class="wrapc">${ranked&&w.priority>0?`<b>#${w.priority}:</b> ${w.rank_reason?esc(w.rank_reason):'ranked by the agent'}`:''}</td><td class="wrapc">${esc(w.trigger)}</td></tr>`}).join('')+'</table>':'<div class="empty">Watchlist is empty.</div>';
 
 if(wsort.length)$('watch').insertAdjacentHTML('beforeend','<div class="acc">'+wsort.map(w=>{const ch=w.now&&w.price_at_add?(w.now/w.price_at_add-1)*100:null;
   return acc(`<b>${esc(w.symbol)}</b>${coName(w.symbol)}`,`<b>${w.now?.toFixed(2)??'–'}</b><br><span class="${cls(ch)}">${pct(ch)}</span>`,
-   (co(w.symbol)?kvt('About',esc(co(w.symbol).about)):'')+(ranked&&w.priority>0?kvt('Rank #'+w.priority,w.rank_reason?esc(w.rank_reason):'ranked by the agent'):'')+kvt('Trigger',esc(w.trigger)))}).join('')+'</div>');
+   (ranked&&w.priority>0?kvt('Rank #'+w.priority,w.rank_reason?esc(w.rank_reason):'ranked by the agent'):'')+kvt('Trigger',esc(w.trigger)))}).join('')+'</div>');
 
 // Allowed symbols (bold = added in the latest add_symbol batch)
 (function(){
@@ -316,7 +316,6 @@ const GLOSS=[
  ['Price','Latest price from the daily snapshot, with the change versus the price when the stock was added to the watchlist.','exact'],
  ['Rank','The agent\u2019s ranking of its watchlist: #1 is the stock it is most likely to buy next.','exact'],
  ['Change','Price change since the stock was added to the watchlist.','exact'],
- ['About','What the company or fund does.','exact'],
  ['Trigger:','What would make the agent consider buying this stock.','exact'],
  ['Trigger','What would make the agent consider buying this stock.','exact'],
  ['Closed trades','Positions that were bought and then sold, so the result is final.','exact'],
