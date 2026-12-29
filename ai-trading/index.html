@@ -320,13 +320,13 @@ const TRE=new RegExp('(?<![A-Za-z0-9])('+TEXTG.map(g=>rx(g[0])).join('|')+')(?![
 const TMAP={};TEXTG.forEach(g=>TMAP[g[0].toLowerCase()]=g);
 (function tipify(){
  // 1) whole-label elements get the tooltip themselves
- document.querySelectorAll('th,.lab,.lab2,.pill,.tab,.badge,td:first-child,.tot td,.ph').forEach(el=>{
+ document.querySelectorAll('th,.lab,.lab2,.pill,.badge,td:first-child,.tot td,.ph').forEach(el=>{
   if(el.closest('#pane-dec .ev p'))return;
   const t=(el.firstChild&&el.firstChild.nodeType===3?el.firstChild.textContent:el.textContent).trim();
   let d=EXACT[t.toLowerCase()];
   if(!d&&el.classList.contains('pill')){ if(/^BUY\b/.test(t))d='Order to buy shares. The number is the quantity and @ is the price per share.'; else if(/^SELL\b/.test(t))d='Order to sell shares. The number is the quantity and @ is the price per share.';
    else if(t==='filled')d='The order was fully executed at the broker.'; else if(t==='failed'||t==='rejected')d='The order did not go through.'; else if(t==='placed')d='The order was sent to the broker.'; else if(/^#\d/.test(t)&&!/candidate/.test(t))d='The agent\u2019s rank for this stock: #1 is the one it is most likely to buy next.'}
-  if(d&&el.matches('th,.lab,.lab2,.pill,.tab,.badge,td'))el.dataset.tip=d;
+  if(d&&el.matches('th,.lab,.lab2,.pill,.badge,td'))el.dataset.tip=d;
  });
  // 2) terms inside sentences, first occurrence per block
  const seen=new Map(),walker=document.createTreeWalker(document.querySelector('.wrap'),NodeFilter.SHOW_TEXT,{acceptNode:n=>{
