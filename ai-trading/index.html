@@ -219,7 +219,7 @@ const last=D.curve.length?D.curve[D.curve.length-1]:null;
 $('metrics').innerHTML=
  mc('Net liquidation',eur(v),'start <b>'+eur(D.start)+'</b>',spark(D.curve.map(p=>p.v),'var(--sp1)'),'','m1')+
  mc('Total P/L',pl==null?'–':sg(pl)+eur(pl),pct(plp),'',cls(pl),'m3')+
- mc('Buy &amp; hold benchmark',last?pct(last.bench):'–','equal-weight, all allowed stocks',spark(D.curve.map(p=>p.bench),'var(--sp1)'),'','m4')+
+ mc('Buy &amp; hold',last?pct(last.bench):'–','equal-weight, all allowed stocks',spark(D.curve.map(p=>p.bench),'var(--sp1)'),'','m4')+
  `<div class="cell gr m2">${spark(D.curve.map(p=>p.v),'var(--sp1)')}</div>`;
 
 // Theme toggle (saved in this browser only)
@@ -304,7 +304,7 @@ const GLOSS=[
  // [term, meaning, mode]  mode: 'exact' = whole label only, 'text' = also inside sentences (abbreviations are case-sensitive)
  ['Net liquidation','Total account value if everything were sold now: cash plus the market value of all positions.','text'],
  ['Total P/L','Profit or loss since the start value, in EUR and in percent.','text'],
- ['Buy & hold benchmark','What you would have if you simply bought equal amounts of every allowed stock on day one and held them. The agent only adds value if it beats this over weeks, not days.','text'],
+ ['Buy & hold','What you would have if you simply bought equal amounts of every allowed stock on day one and held them. The agent only adds value if it beats this over weeks, not days.','text'],
  ['Avg cost*','Average price paid per share, including the buy commission.','exact'],
  ['Avg cost','Average price paid per share, including the buy commission.','exact'],
  ['Last','Latest price from the daily snapshot (not a live quote).','exact'],
