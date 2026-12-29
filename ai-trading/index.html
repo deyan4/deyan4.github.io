@@ -175,7 +175,7 @@ const co=sym=>D.companies[sym]||null;
 const coName=sym=>co(sym)?`<span class="cn">${esc(co(sym).name)}</span>`:'';
 const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const B=t=>`<b>${t}</b>`;
-$('upd').innerHTML=(D.last_run?'Last run '+esc(D.last_run):'No run yet')+' · start value <b style="color:var(--tx)">'+eur(D.start)+'</b>';
+$('upd').innerHTML=(D.last_run?'Last update '+esc(D.last_run):'No update yet');
 $('verdict').textContent=D.verdict;
 
 const s=D.summary,v=D.value,pl=v==null?null:v-D.start,plp=pl==null?null:pl/D.start*100;
