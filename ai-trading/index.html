@@ -174,7 +174,8 @@ const pct=x=>x==null?'–':sg(x)+x.toFixed(2)+'%';
 const cls=x=>x==null?'':x>0?'up':x<0?'dn':'';
 const co=sym=>D.companies[sym]||null;
 const coName=sym=>co(sym)?`<span class="cn">${esc(co(sym).name)}</span>`:'';
-const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fd=t=>String(t??'').replace(/(\d{4})-(\d\d)-(\d\d)/g,'$3/$2/$1');
+const esc=t=>fd(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const B=t=>`<b>${t}</b>`;
 $('upd').innerHTML=$('upd2').innerHTML=(D.last_run?'Last update '+esc(D.last_run):'No update yet');
 $('verdict').textContent=D.verdict;
@@ -238,13 +239,13 @@ const acc=(l,r,body,col)=>`<details class="ac"${col?` style="border-left:4px sol
  const cols=[1,2,3,4,5].map(i=>`var(--c${i})`);
  $('alloc').innerHTML=`<div class="alloc">`+rows.map((r,i)=>`<div title="${esc(r.symbol)} ${w(r.mv||0).toFixed(1)}%" style="width:${w(r.mv||0)}%;background:${cols[i%5]}"></div>`).join('')+`<div title="Cash ${w(D.cash||0).toFixed(1)}%" style="width:${w(D.cash||0)}%;background:var(--cash)"></div></div>
   <div class="legend">`+rows.map((r,i)=>`<span><i style="background:${cols[i%5]}"></i>${esc(r.symbol)} ${w(r.mv||0).toFixed(1)}%</span>`).join('')+`<span style="color:var(--cashtx);font-weight:650"><i style="background:var(--cash)"></i>Cash ${w(D.cash||0).toFixed(1)}%</span></div>`;
- const tr=(r,i)=>`<tr style="background:color-mix(in srgb,${cols[i%5]} 17%,transparent);box-shadow:inset 4px 0 0 ${cols[i%5]}"><td><b>${esc(r.symbol)}</b>${coName(r.symbol)}</td><td class="r">${r.qty}</td><td class="r">${r.cost.toFixed(2)}</td><td class="r">${r.price?.toFixed(2)??'–'}</td><td class="r">${eur(r.mv)}</td><td class="r ${cls(r.pnl)}">${r.pnl==null?'–':sg(r.pnl)+r.pnl.toFixed(2)}</td><td class="r ${cls(r.pnl_pct)}">${pct(r.pnl_pct)}</td><td class="r">${w(r.mv||0).toFixed(1)}%</td><td class="r">${r.target?r.target.toFixed(2):'–'}</td><td class="r">${r.stop?r.stop.toFixed(2):'–'}</td><td>${r.bought}</td></tr>`;
+ const tr=(r,i)=>`<tr style="background:color-mix(in srgb,${cols[i%5]} 17%,transparent);box-shadow:inset 4px 0 0 ${cols[i%5]}"><td><b>${esc(r.symbol)}</b>${coName(r.symbol)}</td><td class="r">${r.qty}</td><td class="r">${r.cost.toFixed(2)}</td><td class="r">${r.price?.toFixed(2)??'–'}</td><td class="r">${eur(r.mv)}</td><td class="r ${cls(r.pnl)}">${r.pnl==null?'–':sg(r.pnl)+r.pnl.toFixed(2)}</td><td class="r ${cls(r.pnl_pct)}">${pct(r.pnl_pct)}</td><td class="r">${w(r.mv||0).toFixed(1)}%</td><td class="r">${r.target?r.target.toFixed(2):'–'}</td><td class="r">${r.stop?r.stop.toFixed(2):'–'}</td><td>${fd(r.bought)}</td></tr>`;
  $('open').innerHTML=`<table><tr><th style="padding-left:24px">Symbol</th><th class="r">Qty</th><th class="r">Avg cost*</th><th class="r">Last</th><th class="r">Value</th><th class="r">P/L</th><th class="r">P/L %</th><th class="r">Weight</th><th class="r">Target</th><th class="r">Stop</th><th>Opened</th></tr>`+
   (rows.length?rows.map((r,i)=>tr(r,i)).join(''):'<tr><td colspan="11" class="empty">No open positions.</td></tr>')+
   `<tr style="background:color-mix(in srgb,var(--cash) 17%,transparent);box-shadow:inset 4px 0 0 var(--cash)"><td style="padding-left:24px;color:var(--cashtx)"><b>Cash</b></td><td></td><td></td><td></td><td class="r">${eur(D.cash)}</td><td></td><td></td><td class="r">${w(D.cash||0).toFixed(1)}%</td><td></td><td></td><td></td></tr>
   <tr class="tot"><td style="padding-left:24px">Total</td><td></td><td></td><td></td><td class="r">${eur(tot)}</td><td class="r ${cls(upl)}">${rows.length?sg(upl)+upl.toFixed(2):''}</td><td class="r ${cls(upl)}">${rows.length&&cost?pct(upl/cost*100):''}</td><td class="r">100%</td><td></td><td></td><td></td></tr></table>`;
  $('open').insertAdjacentHTML('beforeend','<div class="acc">'+(rows.length?rows.map((r,i)=>acc(`<b>${esc(r.symbol)}</b>${coName(r.symbol)}`,`${eur(r.mv)}<br><span class="${cls(r.pnl_pct)}">${pct(r.pnl_pct)}</span>`,
-  kv('Qty',r.qty)+kv('Avg cost*',r.cost.toFixed(2))+kv('Last',r.price?.toFixed(2)??'–')+kv('P/L',`<span class="${cls(r.pnl)}">${r.pnl==null?'–':sg(r.pnl)+r.pnl.toFixed(2)}</span>`)+kv('Weight',w(r.mv||0).toFixed(1)+'%')+kv('Target',r.target?r.target.toFixed(2):'–')+kv('Stop',r.stop?r.stop.toFixed(2):'–')+kv('Opened',r.bought),cols[i%5])).join(''):'<div class="empty">No open positions.</div>')+
+  kv('Qty',r.qty)+kv('Avg cost*',r.cost.toFixed(2))+kv('Last',r.price?.toFixed(2)??'–')+kv('P/L',`<span class="${cls(r.pnl)}">${r.pnl==null?'–':sg(r.pnl)+r.pnl.toFixed(2)}</span>`)+kv('Weight',w(r.mv||0).toFixed(1)+'%')+kv('Target',r.target?r.target.toFixed(2):'–')+kv('Stop',r.stop?r.stop.toFixed(2):'–')+kv('Opened',fd(r.bought)),cols[i%5])).join(''):'<div class="empty">No open positions.</div>')+
   `<div class="accrow" style="color:var(--cashtx)"><b>Cash</b><span>${eur(D.cash)} · ${w(D.cash||0).toFixed(1)}%</span></div><div class="accrow tot"><span>Total</span><span>${eur(tot)}${rows.length?` · <span class="${cls(upl)}">${sg(upl)+upl.toFixed(2)}</span>`:''}</span></div></div>`);
  $('posfn').innerHTML=rows.map(r=>co(r.symbol)?`<b>${esc(r.symbol)}</b> · ${esc(co(r.symbol).name)}: ${esc(co(r.symbol).about)}<br>`:'').join('')+'* includes the buy commission. Target = the take-profit price where the position is sold. Stop = the price where it is sold to limit the loss, or to keep a small gain once the profit guard is active. Cash = account value minus positions. Last price is the latest daily snapshot.'+(D.account_notes||[]).map(n=>'<br><b>Note:</b> '+esc(n)).join('');
 })();
@@ -263,7 +264,7 @@ if(wsort.length)$('watch').insertAdjacentHTML('beforeend','<div class="acc">'+ws
 // Allowed symbols (bold = added in the latest add_symbol batch)
 (function(){
  const a=D.allowed||[],n=a.filter(x=>x.new).length,MAX=matchMedia('(max-width:860px)').matches?12:40;   // fewer chips on phones, the rest behind + More
- const chip=x=>`<span class="chip${x.new?' new':''}${x.blocked?' off':''}" data-tip="${esc((co(x.symbol)?co(x.symbol).name:x.symbol)+'\nSector: '+x.sector+'\nExchange: '+x.exchange+(x.new?'\nNew: added '+D.new_day:'')+(x.blocked?'\nNot tradable now: '+x.blocked:''))}">${esc(x.symbol)}</span>`;
+ const chip=x=>`<span class="chip${x.new?' new':''}${x.blocked?' off':''}" data-tip="${esc((co(x.symbol)?co(x.symbol).name:x.symbol)+'\nSector: '+x.sector+'\nExchange: '+x.exchange+(x.new?'\nNew: added '+fd(D.new_day):'')+(x.blocked?'\nNot tradable now: '+x.blocked:''))}">${esc(x.symbol)}</span>`;
  $('allowed').innerHTML=a.slice(0,MAX).map(chip).join('');
  if(a.length>MAX){   // the rest opens in the same row flow, with the button after the last symbol
   $('allowed').insertAdjacentHTML('beforeend',`<div id="allowedrest" hidden>${a.slice(MAX).map(chip).join('')}</div><button class="morebtn" id="allowedmore" type="button" aria-expanded="false" aria-controls="allowedrest"></button>`);
@@ -271,29 +272,29 @@ if(wsort.length)$('watch').insertAdjacentHTML('beforeend','<div class="acc">'+ws
   b.onclick=()=>{rest.hidden=!rest.hidden;paint()};paint();
  }
  const off=a.filter(x=>x.blocked).length;
- $('anote').textContent=a.length+' symbols'+(n?' · '+n+' new ('+D.new_day+')':'')+(off?' · '+off+' not tradable now (dashed)':'');
+ $('anote').textContent=a.length+' symbols'+(n?' · '+n+' new ('+fd(D.new_day)+')':'')+(off?' · '+off+' not tradable now (dashed)':'');
 })();
 $('wnote').textContent=ranked?'ranked by the agent, most likely next buy first (a plan, not a prediction)':'not ranked yet \u2013 the agent ranks it after each run (alphabetical until then)';
 // Closed trades
 $('closed').innerHTML=D.closed.length?`<table><tr><th style="padding-left:24px">Symbol</th><th>Bought</th><th>Sold</th><th class="r">Qty</th><th class="r">Buy</th><th class="r">Sell</th><th class="r">Net</th><th class="r">Net %</th><th class="r">Days</th></tr>`+
- D.closed.slice().reverse().map(t=>`<tr><td style="padding-left:24px"><b>${esc(t.symbol)}</b>${coName(t.symbol)}</td><td>${t.bought}</td><td>${t.sold}</td><td class="r">${t.qty}</td><td class="r">${t.buy.toFixed(2)}</td><td class="r">${t.sell.toFixed(2)}</td><td class="r ${cls(t.net)}">${sg(t.net)+t.net.toFixed(2)}</td><td class="r ${cls(t.net_pct)}">${pct(t.net_pct)}</td><td class="r">${t.days}</td></tr>`).join('')+'</table>':'<div class="empty">No closed trades yet.</div>';
+ D.closed.slice().reverse().map(t=>`<tr><td style="padding-left:24px"><b>${esc(t.symbol)}</b>${coName(t.symbol)}</td><td>${fd(t.bought)}</td><td>${fd(t.sold)}</td><td class="r">${t.qty}</td><td class="r">${t.buy.toFixed(2)}</td><td class="r">${t.sell.toFixed(2)}</td><td class="r ${cls(t.net)}">${sg(t.net)+t.net.toFixed(2)}</td><td class="r ${cls(t.net_pct)}">${pct(t.net_pct)}</td><td class="r">${t.days}</td></tr>`).join('')+'</table>':'<div class="empty">No closed trades yet.</div>';
 
 if(D.closed.length)$('closed').insertAdjacentHTML('beforeend','<div class="acc">'+D.closed.slice().reverse().map(t=>acc(`<b>${esc(t.symbol)}</b>${coName(t.symbol)}`,`<span class="${cls(t.net)}">${sg(t.net)+t.net.toFixed(2)}</span><br><span class="${cls(t.net_pct)}">${pct(t.net_pct)}</span>`,
-  kv('Bought',t.bought)+kv('Sold',t.sold)+kv('Qty',t.qty)+kv('Buy',t.buy.toFixed(2))+kv('Sell',t.sell.toFixed(2))+kv('Days',t.days))).join('')+'</div>');
+  kv('Bought',fd(t.bought))+kv('Sold',fd(t.sold))+kv('Qty',t.qty)+kv('Buy',t.buy.toFixed(2))+kv('Sell',t.sell.toFixed(2))+kv('Days',t.days))).join('')+'</div>');
 
 // Order log
-$('dec').innerHTML=D.decisions.length?D.decisions.map(e=>`<div class="ev"><time>${e.time.replace('T',' ').slice(0,16)}</time><div><b>${esc(e.symbol)}</b> ${co(e.symbol)?`<span style="color:var(--mut)">${esc(co(e.symbol).name)}</span> `:''}<span class="pill ${e.action==='BUY'?'buy':'sell'}">${e.action} ${e.qty}${e.price?' @ '+e.price:''}</span><span class="pill">${esc(e.status)}</span><p>${esc(e.reason)}</p></div></div>`).join(''):'<div class="empty">No orders yet.</div>';
+$('dec').innerHTML=D.decisions.length?D.decisions.map(e=>`<div class="ev"><time>${fd(e.time.replace('T',' ').slice(0,16))}</time><div><b>${esc(e.symbol)}</b> ${co(e.symbol)?`<span style="color:var(--mut)">${esc(co(e.symbol).name)}</span> `:''}<span class="pill ${e.action==='BUY'?'buy':'sell'}">${e.action} ${e.qty}${e.price?' @ '+e.price:''}</span><span class="pill">${esc(e.status)}</span><p>${esc(e.reason)}</p></div></div>`).join(''):'<div class="empty">No orders yet.</div>';
 
 // Latest status chip: outcome of the latest run + result vs start
 (function(){
  const r=D.runs[0],lab=r?({'no-trade':'No trade','trades':'Traded','errors':'Run error'}[r.case]||r.case):null;
  const res=pl==null?'':`<span class="${cls(pl)}"><b>${sg(pl)+pl.toFixed(2)} EUR (${pct(plp)})</b></span>`;
  const el=$('status');el.innerHTML=(lab?`<b>${lab}</b>: `:'')+res;
- if(r)el.dataset.tip='Latest run '+r.when.replace('_',' ').replace(/^(\d{4}-\d\d-\d\d) (\d\d)-(\d\d)$/,'$1 $2:$3')+': '+r.outcome+' The figure is the account result against the start value.';
+ if(r)el.dataset.tip='Latest run '+fd(r.when.replace('_',' ').replace(/^(\d{4}-\d\d-\d\d) (\d\d)-(\d\d)$/,'$1 $2:$3'))+': '+r.outcome+' The figure is the account result against the start value.';
 })();
 // Run log
 const CASE={'no-trade':['No trade',''],'trades':['Trade','buy'],'errors':['Error','sell']};
-$('runs').innerHTML=D.runs.length?D.runs.map(r=>{const c=CASE[r.case]||[r.case,''];const t=r.when.replace('_',' ').replace(/^(\d{4}-\d\d-\d\d) (\d\d)-(\d\d)$/,'$1 $2:$3');
+$('runs').innerHTML=D.runs.length?D.runs.map(r=>{const c=CASE[r.case]||[r.case,''];const t=fd(r.when.replace('_',' ').replace(/^(\d{4}-\d\d-\d\d) (\d\d)-(\d\d)$/,'$1 $2:$3'));
  return `<div class="ev"><time>${esc(t)}</time><div><span class="pill ${c[1]}">${c[0]}</span> <b style="font-weight:500">${esc(r.outcome)}</b>${r.reason?`<p>${esc(r.reason)}</p>`:''}</div></div>`}).join(''):'<div class="empty">No runs yet.</div>';
 // Tabs
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===b));['dec','closed','runs'].forEach(t=>$('pane-'+t).style.display=t===b.dataset.t?'':'none')});
